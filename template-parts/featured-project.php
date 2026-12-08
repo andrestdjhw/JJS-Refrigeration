@@ -21,7 +21,7 @@ $line = array_filter(array($p['equipment_label'], $p['business_type'], $p['city'
       <p class="text-lg leading-relaxed text-steel" data-anim="fade-up">Real jobs, real equipment, documented from diagnosis to start-up. <a href="<?php echo esc_url(jjs_url('our-work')); ?>" class="link-arrow group font-semibold text-ink">View all projects <?php echo jjs_arrow(); ?></a></p>
     </div>
 
-    <article class="mt-14 grid border border-line lg:grid-cols-[1.25fr_1fr]" data-anim="fade-up">
+    <article class="card-shadow mt-14 grid border border-line bg-white lg:grid-cols-[1.25fr_1fr]" data-anim="fade-up">
       <div class="grid <?php echo $p['before'] ? 'grid-cols-2 gap-px bg-line' : ''; ?>">
         <?php if ($p['before']) : ?>
           <figure class="relative">

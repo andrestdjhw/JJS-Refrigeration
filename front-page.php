@@ -10,8 +10,8 @@ $d = jjs_data();
 
 <main id="main">
 
-  <!-- ============ HERO ============ -->
-  <section class="relative bg-ink text-white" aria-labelledby="hero-title" data-loc="hero">
+  <!-- ============ HERO (ocupa el alto de la pantalla, menos el header con su borde —73/105/121 px— y, en móvil, la barra fija de 65 px) ============ -->
+  <section class="relative flex min-h-[calc(100svh-138px-var(--jjs-admin-bar))] flex-col bg-ink text-white md:min-h-[calc(100svh-105px-var(--jjs-admin-bar))] lg:min-h-[calc(100svh-121px-var(--jjs-admin-bar))]" aria-labelledby="hero-title" data-loc="hero">
     <div class="absolute inset-0 overflow-hidden">
       <?php
       // Video de fondo (assets/videos/hero-home.mp4); sin video, la foto del hero o su marcador.
@@ -22,27 +22,27 @@ $d = jjs_data();
       <div class="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/40" aria-hidden="true"></div>
     </div>
 
-    <div class="relative container-site pt-20 pb-40 lg:pt-32 lg:pb-48">
-      <div class="grid gap-12 lg:grid-cols-[1fr_300px] lg:items-start">
+    <div class="relative container-site flex flex-1 items-center py-8 md:py-14 lg:py-16 lg:short:py-8">
+      <div class="grid w-full gap-12 xl:grid-cols-[1fr_300px] xl:items-center">
         <div>
           <p class="eyebrow flex items-center gap-3 text-white/70" data-hero-item>
             <span class="size-1.5 rounded-full bg-sun" aria-hidden="true"></span>
             Commercial &amp; industrial refrigeration · Norwalk, CA
           </p>
-          <h1 id="hero-title" class="mt-6 h1 max-w-4xl" data-split-hero>
+          <h1 id="hero-title" class="mt-5 h1 max-w-4xl text-[2.5rem] sm:text-6xl lg:mt-6 lg:text-[76px] lg:short:mt-4 lg:short:text-[56px]" data-split-hero>
             Commercial refrigeration, <strong class="font-semibold">built to keep your operation running.</strong>
           </h1>
-          <p class="mt-8 max-w-2xl text-lg leading-relaxed text-white/80 lg:text-xl" data-hero-item>
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg lg:mt-8 lg:text-xl lg:short:mt-5 lg:short:text-lg" data-hero-item>
             Repair, preventive maintenance and installation for walk-in coolers and freezers, reach-ins, ice machines and industrial systems across Los Angeles and Orange County.
           </p>
-          <div class="mt-10 flex flex-wrap gap-3" data-hero-item>
+          <div class="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:short:mt-7" data-hero-item>
             <a href="<?php echo esc_url(jjs_url('contact')); ?>" class="btn btn-sun">Request Commercial Service</a>
             <a href="<?php echo esc_attr($d['phoneHref']); ?>" class="btn btn-outline-light">Call 24/7 · <?php echo esc_html($d['phone']); ?></a>
           </div>
         </div>
 
         <!-- Tarjeta técnica decorativa con datos de referencia (BRIEF 5, Home v2) -->
-        <aside data-hero-item class="hidden border border-white/15 bg-ink-2/80 p-6 backdrop-blur lg:mt-6 lg:block" aria-label="Walk-in cooler reference temperatures">
+        <aside data-hero-item class="hidden border border-white/15 bg-ink-2/90 p-6 xl:block" aria-label="Walk-in cooler reference temperatures">
           <p class="font-mono text-[11px] tracking-[0.14em] text-white/60 uppercase">Walk-in cooler · reference</p>
           <p class="mt-4 font-display text-6xl font-light tracking-[-0.03em]">35–38<span class="ml-1 align-baseline text-xl text-white/60">°F</span></p>
           <dl class="mt-6 divide-y divide-white/10 border-t border-white/10 font-mono text-[13px]">
@@ -53,57 +53,36 @@ $d = jjs_data();
         </aside>
       </div>
     </div>
-  </section>
 
-  <!-- ============ ENRUTADOR POR TIPO DE CLIENTE ============ -->
-  <section class="relative z-10 container-site -mt-28" aria-label="How can we help">
-    <div class="grid shadow-[0_32px_64px_-32px_rgba(10,22,34,0.35)] md:grid-cols-3" data-hero-item>
-      <div class="bg-navy p-8 text-white lg:p-9" data-loc="hero">
-        <p class="font-mono text-xs tracking-[0.14em] text-sun uppercase">01 · Emergency</p>
-        <h2 class="mt-4 font-display text-2xl tracking-[-0.02em] lg:text-[28px]">Equipment down right now?</h2>
-        <p class="mt-3 text-white/80">Talk to a technician now. Our emergency line is answered 24/7.</p>
-        <a href="<?php echo esc_attr($d['phoneHref']); ?>" class="group mt-6 inline-flex items-center gap-3 font-mono text-xl font-semibold"><?php echo esc_html($d['phone']); ?> <?php echo jjs_arrow(); ?></a>
+    <!-- Cinta de cifras (antes "banda de cifras"): se desplaza sola; se pausa con el cursor encima o fuera de pantalla.
+         Sin JS o con "reducir movimiento" queda fija. Ver src/scripts/marquee.js. -->
+    <div class="relative border-t border-white/15 bg-ink/75" data-hero-item>
+      <h2 class="sr-only">JJ's Refrigeration in numbers</h2>
+      <div class="overflow-hidden py-4 lg:py-7 lg:short:py-4" data-marquee>
+        <ul class="flex flex-wrap items-center gap-y-6" data-marquee-track>
+          <?php
+          $stats = array(
+            // [valor, sufijo, etiqueta]
+            array('12', '+', 'Years of hands-on commercial refrigeration experience'),
+            array('24/7', '', 'Emergency line, every day of the year'),
+            array('50', 'mi', 'Full-service radius from our Norwalk base'),
+            array('37K', '+', 'Food businesses inside our service area¹'),
+            array($d['googleRating'], '', 'Average rating on Google'),
+          );
+          foreach ($stats as $s) : ?>
+            <li class="flex shrink-0 items-center gap-5 pr-12 lg:pr-16">
+              <span class="font-display text-3xl font-light tracking-[-0.04em] whitespace-nowrap lg:text-5xl lg:short:text-4xl"><?php echo esc_html($s[0]); ?><?php if ($s[1]) : ?><sup class="ml-0.5 align-super text-base text-sun"><?php echo esc_html($s[1]); ?></sup><?php endif; ?></span>
+              <span class="max-w-[13rem] text-sm leading-snug text-white/70"><?php echo esc_html($s[2]); ?></span>
+              <span class="ml-7 size-1.5 shrink-0 rounded-full bg-sun lg:ml-11" aria-hidden="true"></span>
+            </li>
+          <?php endforeach; ?>
+        </ul>
       </div>
-      <div class="border-line bg-white p-8 md:border-r lg:p-9">
-        <p class="font-mono text-xs tracking-[0.14em] text-steel uppercase">02 · Facilities &amp; multi-site</p>
-        <h2 class="mt-4 font-display text-2xl tracking-[-0.02em] text-ink lg:text-[28px]">Keep every location running</h2>
-        <p class="mt-3 text-steel">Monthly or quarterly maintenance with a documented record of every visit.</p>
-        <a href="<?php echo esc_url(jjs_url('maintenance')); ?>" class="link-arrow group mt-6 text-ink">Maintenance programs <?php echo jjs_arrow(); ?></a>
-      </div>
-      <div class="bg-white p-8 lg:p-9">
-        <p class="font-mono text-xs tracking-[0.14em] text-steel uppercase">03 · Projects</p>
-        <h2 class="mt-4 font-display text-2xl tracking-[-0.02em] text-ink lg:text-[28px]">Building or upgrading?</h2>
-        <p class="mt-3 text-steel">Sizing, installation and start-up for new builds, remodels and replacements.</p>
-        <a href="<?php echo esc_url(jjs_url('installation')); ?>" class="link-arrow group mt-6 text-ink">Start a project <?php echo jjs_arrow(); ?></a>
-      </div>
+      <p class="container-site border-t border-white/10 py-2.5 font-mono text-[10px] leading-snug text-white/50 sm:text-[11px]">¹ Food and grocery establishments within 50 miles of Norwalk. Source: U.S. Census County Business Patterns, 2023.</p>
     </div>
   </section>
 
-  <!-- ============ BANDA DE CIFRAS (reemplaza el trust strip en v2) ============ -->
-  <section class="container-site pt-20 pb-16" aria-label="JJ's Refrigeration in numbers">
-    <dl class="grid grid-cols-2 gap-x-8 gap-y-10 border-t border-ink pt-10 md:grid-cols-3 lg:grid-cols-5" data-anim-stagger>
-      <?php
-      $stats = array(
-        // [valor, sufijo, etiqueta, número que cuenta (null = no cuenta), decimales, texto tras el número]
-        array('12', '+', 'Years of hands-on commercial refrigeration experience', 12, 0, ''),
-        array('24/7', '', 'Emergency line, every day of the year', null, 0, ''),
-        array('50', 'mi', 'Full-service radius from our Norwalk base', 50, 0, ''),
-        array('37K', '+', 'Food businesses inside our service area¹', 37, 0, 'K'),
-        array($d['googleRating'], '', 'Average rating on Google', (float) $d['googleRating'], 1, ''),
-      );
-      foreach ($stats as $s) : ?>
-        <div class="flex flex-col-reverse">
-          <dt class="mt-3 max-w-[16rem] text-[15px] leading-snug text-steel"><?php echo esc_html($s[2]); ?></dt>
-          <dd class="font-display text-5xl font-light tracking-[-0.04em] text-ink lg:text-6xl">
-            <?php if ($s[3] !== null) : ?><span data-count="<?php echo esc_attr($s[3]); ?>" data-decimals="<?php echo (int) $s[4]; ?>"><?php echo esc_html(number_format($s[3], $s[4])); ?></span><?php echo esc_html($s[5]); ?><?php else : echo esc_html($s[0]); endif; ?><?php if ($s[1]) : ?><sup class="ml-0.5 align-super text-xl text-navy"><?php echo esc_html($s[1]); ?></sup><?php endif; ?>
-          </dd>
-        </div>
-      <?php endforeach; ?>
-    </dl>
-    <p class="mt-8 font-mono text-[11px] text-steel">¹ Food and grocery establishments within 50 miles of Norwalk. Source: U.S. Census County Business Patterns, 2023.</p>
-  </section>
-
-  <!-- ============ REVIEWS (regla 828: justo después de las cifras) ============ -->
+  <!-- ============ REVIEWS (regla 828: justo después de las cifras, que ahora van en la cinta del hero) ============ -->
   <section class="bg-ice py-24 lg:py-28" aria-labelledby="reviews-title">
     <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
       <div>
@@ -126,12 +105,73 @@ $d = jjs_data();
           <div class="mt-10"><?php echo do_shortcode($d['reviewsShortcode']); ?></div>
         <?php else : ?>
           <!-- TODO [PENDIENTE]: widget de Trustindex con reseñas reales de Google (site-data.php reviewsShortcode). Nunca reseñas inventadas. -->
+          <?php get_template_part('template-parts/reviews-demo'); /* Solo fuera de producción. */ ?>
         <?php endif; ?>
         <?php if ($d['reviewUrl']) : ?>
           <a href="<?php echo esc_url($d['reviewUrl']); ?>" target="_blank" rel="noopener" class="btn btn-outline-dark mt-8">Leave a review on Google</a>
         <?php else : ?>
           <!-- TODO [PENDIENTE]: link directo de reseña del GBP para el botón "Leave a review on Google". -->
         <?php endif; ?>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENRUTADOR POR TIPO DE CLIENTE: 3 tarjetas que giran (src/scripts/flipCards.js) ============
+       Frente: foto + título. Reverso: texto y enlace. Giran con el cursor, con el foco del teclado o con un toque en móvil.
+       Va después de Reviews por la regla de 828 (reseñas justo después de las cifras). -->
+  <section class="py-20 lg:py-28" aria-label="How can we help">
+    <div class="container-site">
+      <div class="grid gap-6 md:grid-cols-3" data-anim-stagger data-flip-cards>
+        <?php
+        $routes = array(
+          array(
+            'num' => '01 · Emergency', 'title' => 'Equipment down right now?',
+            'text' => 'Talk to a technician now. Our emergency line is answered 24/7.',
+            'link' => $d['phone'], 'href' => $d['phoneHref'], 'phone' => true,
+            'img' => 'router-emergency', 'tone' => 'navy',
+          ),
+          array(
+            'num' => '02 · Facilities & multi-site', 'title' => 'Keep every location running',
+            'text' => 'Monthly or quarterly maintenance with a documented record of every visit.',
+            'link' => 'Maintenance programs', 'href' => jjs_url('maintenance'), 'phone' => false,
+            'img' => 'router-facilities', 'tone' => 'light',
+          ),
+          array(
+            'num' => '03 · Projects', 'title' => 'Building or upgrading?',
+            'text' => 'Sizing, installation and start-up for new builds, remodels and replacements.',
+            'link' => 'Start a project', 'href' => jjs_url('installation'), 'phone' => false,
+            'img' => 'router-projects', 'tone' => 'light',
+          ),
+        );
+        foreach ($routes as $r) :
+          $navy = $r['tone'] === 'navy'; ?>
+          <article class="flip-card" data-flip<?php echo $navy ? ' data-loc="router"' : ''; ?>>
+            <div class="flip-inner" data-flip-inner>
+              <!-- Frente -->
+              <div class="flip-face flip-front relative flex min-h-[26rem] flex-col justify-end overflow-hidden p-8 text-white lg:min-h-[30rem] lg:p-9">
+                <?php jjs_image($r['img'], '', 'absolute inset-0 size-full', false, 1200, 1500, '(min-width: 768px) 33vw, 100vw'); ?>
+                <span class="absolute inset-0 bg-linear-to-t <?php echo $navy ? 'from-navy via-navy/70 to-transparent' : 'from-ink-2 via-navy/60 to-navy/10'; ?>" aria-hidden="true"></span>
+                <p class="relative font-mono text-xs tracking-[0.14em] uppercase <?php echo $navy ? 'text-sun' : 'text-white/70'; ?>"><?php echo esc_html($r['num']); ?></p>
+                <h2 class="relative mt-4 font-display text-3xl tracking-[-0.02em] lg:text-[34px]"><?php echo esc_html($r['title']); ?></h2>
+                <!-- Indicador de que la tarjeta gira -->
+                <span class="flip-hint absolute top-6 right-6 flex size-11 items-center justify-center rounded-full border border-white/40 text-white" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+                </span>
+              </div>
+              <!-- Reverso (el título se repite solo a la vista; para lectores de pantalla ya está en el frente) -->
+              <div class="flip-face flip-back flex flex-col justify-end p-8 lg:p-9 <?php echo $navy ? 'bg-navy text-white' : 'border border-line bg-white text-ink'; ?>">
+                <p class="font-mono text-xs tracking-[0.14em] uppercase <?php echo $navy ? 'text-sun' : 'text-steel'; ?>" aria-hidden="true"><?php echo esc_html($r['num']); ?></p>
+                <p class="mt-4 font-display text-3xl tracking-[-0.02em] lg:text-[34px]" aria-hidden="true"><?php echo esc_html($r['title']); ?></p>
+                <p class="mt-4 text-lg leading-relaxed <?php echo $navy ? 'text-white/80' : 'text-steel'; ?>"><?php echo esc_html($r['text']); ?></p>
+                <?php if ($r['phone']) : ?>
+                  <a href="<?php echo esc_attr($r['href']); ?>" class="group mt-8 inline-flex items-center gap-3 self-start font-mono text-2xl font-semibold"><?php echo esc_html($r['link']); ?> <?php echo jjs_arrow(); ?></a>
+                <?php else : ?>
+                  <a href="<?php echo esc_url($r['href']); ?>" class="link-arrow group mt-8 self-start text-lg text-ink"><?php echo esc_html($r['link']); ?> <?php echo jjs_arrow(); ?></a>
+                <?php endif; ?>
+              </div>
+            </div>
+          </article>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
@@ -157,28 +197,28 @@ $d = jjs_data();
           'text' => $repair_text, 'text_attr' => $repair_text_attr,
           'list' => array('Not holding temperature', 'Compressors & condensing units', 'Refrigerant leaks · defrost · controls'),
           'link' => 'Commercial refrigeration repair', 'href' => jjs_url('repair'),
-          'img' => 'service-repair', 'alt' => 'Technician checking refrigerant pressures on a commercial condensing unit',
+          'img' => 'service-repair', 'alt' => 'Technician holding refrigerant gauge hose couplers', // Foto de stock provisional. Con foto propia, alt del brief 11.12: "Technician checking refrigerant pressures on a commercial condensing unit"
         ),
         array(
           'num' => '02', 'label' => 'Preventive maintenance', 'title' => 'Stop the next failure.',
           'text' => 'Scheduled monthly or quarterly visits that catch problems early and cut energy use. Every visit documented.', 'text_attr' => '',
           'list' => array('Coil cleaning & pressure checks', 'Gaskets, drains, defrost cycles', 'Written report after every visit'),
           'link' => 'Maintenance programs', 'href' => jjs_url('maintenance'),
-          'img' => 'service-maintenance', 'alt' => 'Technician cleaning the condenser coil on a commercial refrigeration unit',
+          'img' => 'service-maintenance', 'alt' => 'Technician brushing debris out of a condensing unit, beside the fan and coil', // Foto de stock provisional. Con foto propia, alt del brief: "Technician cleaning the condenser coil on a commercial refrigeration unit"
         ),
         array(
           'num' => '03', 'label' => 'Installation', 'title' => 'Build the right capacity.',
           'text' => 'Walk-ins, reach-ins, ice machines and industrial systems, sized for how your operation actually works.', 'text_attr' => '',
           'list' => array('New builds & tenant improvements', 'Replacement & modernization', 'Start-up & team handoff'),
           'link' => 'Installation projects', 'href' => jjs_url('installation'),
-          'img' => 'service-installation', 'alt' => "New walk-in cooler installed by JJ's Refrigeration",
+          'img' => 'service-installation', 'alt' => 'Evaporator unit mounted on the ceiling of a new cold room', // Foto de stock provisional. Con foto propia, alt del brief 11.12: "New walk-in cooler installed by JJ's Refrigeration"
         ),
       );
       ?>
-      <div class="mt-16 grid border border-line md:grid-cols-3" data-anim-stagger>
+      <div class="card-shadow mt-16 grid border border-line bg-white md:grid-cols-3" data-anim-stagger>
         <?php foreach ($services as $i => $s) : ?>
           <article class="flex flex-col <?php echo $i > 0 ? 'border-t border-line md:border-t-0 md:border-l' : ''; ?>">
-            <?php jjs_image($s['img'], $s['alt'], 'aspect-[3/2] w-full'); ?>
+            <?php jjs_image($s['img'], $s['alt'], 'aspect-[3/2] w-full', false, 1200, 800, '(min-width: 768px) 33vw, 100vw'); ?>
             <div class="flex flex-1 flex-col p-8 lg:p-9">
               <p class="font-mono text-[13px] text-navy"><?php echo esc_html($s['num']); ?> / <?php echo esc_html($s['label']); ?></p>
               <h3 class="mt-3 font-display text-3xl tracking-[-0.02em] text-ink"><?php echo esc_html($s['title']); ?></h3>
@@ -211,7 +251,7 @@ $d = jjs_data();
           'text' => 'Repair, maintenance and installation for walk-in coolers and freezers of every size, from restaurant boxes to food-production cold rooms.',
           'list' => array('Not holding temperature', 'Ice on the evaporator', 'Water on the floor', 'Door not sealing', 'Unit running nonstop', 'Defrost failure'),
           'cta' => 'Walk-in cooler repair', 'href' => jjs_url('walk-in'),
-          'img' => 'equipment-walk-in', 'alt' => 'Inside a commercial walk-in cooler after repair',
+          'img' => 'equipment-walk-in', 'alt' => 'Walk-in cooler with stainless steel shelving and an evaporator unit', // Foto de stock provisional. Con foto propia, alt del brief: "Inside a commercial walk-in cooler after repair"
         ),
         'ice' => array(
           'tab' => 'Ice machines', 'eyebrow' => 'Ice machines',
@@ -219,7 +259,7 @@ $d = jjs_data();
           'text' => 'Low production, bad-tasting or soft ice, leaks and machines that won\'t harvest.',
           'list' => array('Not making ice or making very little', 'Soft, cloudy or bad-tasting ice', "Machine won't harvest", 'Water leaking around the machine', 'Scale build-up and slime', 'Error lights or the machine keeps shutting off'),
           'cta' => 'Ice machine repair', 'href' => jjs_url('ice-machine'),
-          'img' => 'equipment-ice-machine', 'alt' => 'Technician repairing a commercial ice machine',
+          'img' => 'equipment-ice-machine', 'alt' => 'Stainless steel scoop in a bin of ice cubes', // Foto de stock provisional. Con foto propia, alt del brief: "Technician repairing a commercial ice machine"
         ),
         'reach-in' => array(
           'tab' => 'Reach-ins', 'eyebrow' => 'Reach-in refrigerators & freezers',
@@ -227,7 +267,7 @@ $d = jjs_data();
           'text' => "When one runs warm, we get it back in service fast so your kitchen doesn't slow down.",
           'list' => array('Running warm or freezing product', 'Compressor running nonstop or clicking', 'Frost on the back wall', 'Door gasket torn or not sealing', 'Water pooling inside or underneath', 'Thermostat or control failure'),
           'cta' => 'Reach-in repair', 'href' => jjs_url('reach-in'),
-          'img' => 'equipment-reach-in', 'alt' => 'Commercial reach-in refrigerator in a restaurant kitchen',
+          'img' => 'equipment-reach-in', 'alt' => 'Stainless steel undercounter refrigerator in a commercial kitchen', // Foto de stock provisional. Con foto propia, alt del brief 11.12: "Commercial reach-in refrigerator in a restaurant kitchen"
         ),
         'industrial' => array(
           'tab' => 'Industrial systems', 'eyebrow' => 'Industrial systems',
@@ -235,7 +275,7 @@ $d = jjs_data();
           'text' => 'We service and install walk-in coolers and freezers and industrial refrigeration systems for food businesses across the Vernon, Commerce, Santa Fe Springs and City of Industry corridor.',
           'list' => array(),
           'cta' => 'Request a Project Quote', 'href' => add_query_arg('service', 'installation', jjs_url('contact')),
-          'img' => 'equipment-industrial', 'alt' => 'Industrial refrigeration system for food production and cold storage',
+          'img' => 'equipment-industrial', 'alt' => 'Industrial refrigeration compressors and control panels in a machine room', // Foto de stock provisional. Con foto propia, alt del brief: "Industrial refrigeration system for food production and cold storage"
         ),
       );
       ?>
@@ -250,20 +290,25 @@ $d = jjs_data();
         </div>
 
         <?php $first = true; foreach ($equipment as $key => $e) : ?>
-          <div role="tabpanel" id="panel-<?php echo $key; ?>" aria-labelledby="tab-<?php echo $key; ?>" class="grid border border-white/15 lg:grid-cols-[1.1fr_1fr]" <?php echo $first ? '' : 'hidden'; ?>>
-            <?php jjs_image($e['img'], $e['alt'], 'aspect-[4/3] w-full lg:aspect-auto lg:h-full'); ?>
-            <div class="p-8 lg:p-12">
-              <p class="font-mono text-xs tracking-[0.14em] text-sun uppercase"><?php echo esc_html($e['eyebrow']); ?></p>
-              <h3 class="mt-4 font-display text-3xl leading-tight font-light tracking-[-0.02em] lg:text-[38px]"><?php echo esc_html($e['title']); ?></h3>
-              <p class="mt-5 text-lg leading-relaxed text-white/75"><?php echo esc_html($e['text']); ?></p>
-              <?php if ($e['list']) : ?>
-                <ul class="mt-8 grid gap-x-6 font-mono text-[13px] sm:grid-cols-2">
-                  <?php foreach ($e['list'] as $li) : ?>
-                    <li class="border-t border-white/15 py-3"><span class="mr-2 text-sun" aria-hidden="true">&rarr;</span><?php echo esc_html($li); ?></li>
-                  <?php endforeach; ?>
-                </ul>
-              <?php endif; ?>
-              <a href="<?php echo esc_url($e['href']); ?>" class="btn btn-sun mt-10"><?php echo esc_html($e['cta']); ?></a>
+          <!-- Panel horizontal: foto apaisada a todo el ancho (las fotos son horizontales) y contenido en dos columnas debajo. -->
+          <div role="tabpanel" id="panel-<?php echo $key; ?>" aria-labelledby="tab-<?php echo $key; ?>" class="border border-white/15" <?php echo $first ? '' : 'hidden'; ?>>
+            <?php jjs_image($e['img'], $e['alt'], 'block aspect-[16/9] w-full md:aspect-[21/9]', false, 1600, 686, '(min-width: 1440px) 1332px, 100vw'); ?>
+            <div class="grid gap-10 p-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:p-12">
+              <div>
+                <p class="font-mono text-xs tracking-[0.14em] text-sun uppercase"><?php echo esc_html($e['eyebrow']); ?></p>
+                <h3 class="mt-4 font-display text-3xl leading-tight font-light tracking-[-0.02em] lg:text-[38px]"><?php echo esc_html($e['title']); ?></h3>
+                <p class="mt-5 text-lg leading-relaxed text-white/75"><?php echo esc_html($e['text']); ?></p>
+              </div>
+              <div class="lg:pt-8">
+                <?php if ($e['list']) : ?>
+                  <ul class="grid gap-x-6 font-mono text-[13px] sm:grid-cols-2">
+                    <?php foreach ($e['list'] as $li) : ?>
+                      <li class="border-t border-white/15 py-3"><span class="mr-2 text-sun" aria-hidden="true">&rarr;</span><?php echo esc_html($li); ?></li>
+                    <?php endforeach; ?>
+                  </ul>
+                <?php endif; ?>
+                <a href="<?php echo esc_url($e['href']); ?>" class="btn btn-sun <?php echo $e['list'] ? 'mt-10' : ''; ?>"><?php echo esc_html($e['cta']); ?></a>
+              </div>
             </div>
           </div>
         <?php $first = false; endforeach; ?>
@@ -289,9 +334,9 @@ $d = jjs_data();
       ?>
       <div class="mt-16 grid gap-4 md:grid-cols-3 md:grid-rows-2" data-anim-stagger>
         <?php foreach ($industries as $i => $ind) : ?>
-          <a href="<?php echo esc_url(jjs_url('industries') . '#' . $ind[2]); ?>" class="group relative flex min-h-64 flex-col justify-end overflow-hidden p-7 text-white <?php echo $i === 0 ? 'md:row-span-2' : ''; ?>">
-            <?php jjs_image($ind[3], $ind[0], 'absolute inset-0 size-full transition-transform duration-500 group-hover:scale-105'); ?>
-            <span class="absolute inset-0 bg-linear-to-t from-ink/95 via-ink/40 to-transparent" aria-hidden="true"></span>
+          <a href="<?php echo esc_url(jjs_url('industries') . '#' . $ind[2]); ?>" class="card-shadow group relative flex min-h-64 flex-col justify-end overflow-hidden p-7 text-white <?php echo $i === 0 ? 'md:row-span-2' : ''; ?>">
+            <?php jjs_image($ind[3], '', 'absolute inset-0 size-full transition-transform duration-500 group-hover:scale-105 ' . (isset($ind[4]) ? $ind[4] : ''), false, 1200, 800, $i === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 33vw, 100vw'); // [4]: encuadre de la foto (object-*) ?>
+            <span class="absolute inset-0 bg-linear-to-t from-ink-2/95 via-navy/50 to-navy/10" aria-hidden="true"></span>
             <span class="relative font-display text-2xl tracking-[-0.02em]"><?php echo esc_html($ind[0]); ?></span>
             <span class="relative mt-1 text-[15px] text-white/75"><?php echo esc_html($ind[1]); ?></span>
           </a>
@@ -317,10 +362,10 @@ $d = jjs_data();
   $credentials[] = '12+ years of experience';
   // TODO [PENDIENTE/CONFIRMAR]: licencia, seguro, EPA 608 y marcas (site-data.php). Solo aparecen cuando se confirman.
   ?>
-  <section class="border-y border-line py-10" aria-label="Credentials and brands we service">
+  <section class="flow-gradient bg-navy py-10 text-white" aria-label="Credentials and brands we service">
     <div class="container-site flex flex-wrap items-center gap-x-8 gap-y-4">
-      <p class="font-mono text-xs tracking-[0.14em] text-steel uppercase"><?php echo $d['brands'] ? 'Credentials &amp; brands we service' : 'Credentials'; ?></p>
-      <ul data-anim-stagger class="flex flex-wrap gap-x-8 gap-y-2 font-display text-xl font-semibold tracking-[-0.01em] text-steel uppercase">
+      <p class="flex items-center gap-3 font-mono text-xs tracking-[0.14em] text-white/70 uppercase"><span class="size-1.5 rounded-full bg-sun" aria-hidden="true"></span><?php echo $d['brands'] ? 'Credentials &amp; brands we service' : 'Credentials'; ?></p>
+      <ul data-anim-stagger class="flex flex-wrap gap-x-8 gap-y-2 font-display text-xl font-semibold tracking-[-0.01em] text-white uppercase">
         <?php foreach (array_merge($credentials, $d['brands']) as $item) : ?>
           <li><?php echo esc_html($item); ?></li>
         <?php endforeach; ?>
@@ -331,7 +376,7 @@ $d = jjs_data();
   <!-- ============ OUR STORY (BRIEF 11.2) ============ -->
   <section class="py-24 lg:py-32" aria-labelledby="story-title">
     <div class="container-site grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
-      <?php jjs_image('juan', "Juan, founder of JJ's Refrigeration", 'aspect-[4/5] w-full lg:order-2'); /* TODO [CONFIRMAR]: apellido de Juan en el alt. */ ?>
+      <?php jjs_image('juan', "Juan, founder of JJ's Refrigeration", 'aspect-[4/3] w-full object-top lg:order-2'); /* TODO [CONFIRMAR]: apellido de Juan en el alt. */ ?>
       <div>
         <p class="eyebrow text-steel"><span class="text-navy">/</span> Our story</p>
         <h2 id="story-title" class="mt-4 h2 text-ink">Built one referral <strong class="font-semibold">at a time.</strong></h2>

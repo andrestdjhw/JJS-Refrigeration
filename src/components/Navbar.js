@@ -2,44 +2,45 @@ import React, { useEffect, useRef, useState } from "react"
 
 const d = window.jjsData || {}
 const u = d.urls || {}
+const imgs = d.menuImages || {}
 
 // Menú v2 (BRIEF 3 y 5): Services + · Equipment + · Industries + · Projects · Company +
 const MENU = [
   {
     label: "Services",
     items: [
-      { label: "Repair", href: u.repair, text: "Equipment down or not holding temperature? We find the cause, explain it and fix it." },
-      { label: "Preventive Maintenance", href: u.maintenance, text: "Scheduled monthly or quarterly visits that catch problems before they cost you product." },
-      { label: "Installation", href: u.installation, text: "New walk-ins, reach-ins and ice machines, sized for how your operation actually works." }
+      { label: "Repair", href: u.repair, img: "service-repair", text: "Equipment down or not holding temperature? We find the cause, explain it and fix it." },
+      { label: "Preventive Maintenance", href: u.maintenance, img: "service-maintenance", text: "Scheduled monthly or quarterly visits that catch problems before they cost you product." },
+      { label: "Installation", href: u.installation, img: "service-installation", text: "New walk-ins, reach-ins and ice machines, sized for how your operation actually works." }
     ]
   },
   {
     label: "Equipment",
     items: [
-      { label: "Walk-in coolers & freezers", href: u["walk-in"], text: "Not holding temp, icing up, door seals, evaporator and condensing unit problems." },
-      { label: "Ice machines", href: u["ice-machine"], text: "Low production, bad-tasting or soft ice, leaks and machines that won't harvest." },
-      { label: "Reach-in refrigerators & freezers", href: u["reach-in"], text: "Warm boxes, noisy compressors, frost build-up and failed gaskets." }
+      { label: "Walk-in coolers & freezers", href: u["walk-in"], img: "equipment-walk-in", text: "Not holding temp, icing up, door seals, evaporator and condensing unit problems." },
+      { label: "Ice machines", href: u["ice-machine"], img: "equipment-ice-machine", text: "Low production, bad-tasting or soft ice, leaks and machines that won't harvest." },
+      { label: "Reach-in refrigerators & freezers", href: u["reach-in"], img: "equipment-reach-in", text: "Warm boxes, noisy compressors, frost build-up and failed gaskets." }
     ]
   },
   {
     label: "Industries",
     items: [
-      { label: "Restaurants & cafés", href: `${u.industries}#restaurants` },
-      { label: "Grocery stores & markets", href: `${u.industries}#grocery` },
-      { label: "Food manufacturers & distributors", href: `${u.industries}#manufacturers-distributors` },
-      { label: "Hotels", href: `${u.industries}#hotels` },
+      { label: "Restaurants & cafés", href: `${u.industries}#restaurants`, img: "industry-restaurants" },
+      { label: "Grocery stores & markets", href: `${u.industries}#grocery`, img: "industry-grocery" },
+      { label: "Food manufacturers & distributors", href: `${u.industries}#manufacturers-distributors`, img: "industry-manufacturing" },
+      { label: "Hotels", href: `${u.industries}#hotels`, img: "industry-hotels" },
       // TODO [PENDIENTE]: #institutions solo con licencia y seguro vigentes (BRIEF 4.8).
-      ...(d.licenseNumber && d.insured ? [{ label: "Schools, hospitals & institutions", href: `${u.industries}#institutions` }] : []),
-      { label: "General contractors", href: `${u.industries}#general-contractors` }
+      ...(d.licenseNumber && d.insured ? [{ label: "Schools, hospitals & institutions", href: `${u.industries}#institutions`, img: "industry-institutions" }] : []),
+      { label: "General contractors", href: `${u.industries}#general-contractors`, img: "industry-contractors" }
     ]
   },
   { label: "Projects", href: u["our-work"] },
   {
     label: "Company",
     items: [
-      { label: "About", href: u.about },
-      { label: "Service Area", href: u["service-area"] },
-      { label: "Contact", href: u.contact }
+      { label: "About", href: u.about, img: "company-about" },
+      { label: "Service Area", href: u["service-area"], img: "company-service-area" },
+      { label: "Contact", href: u.contact, img: "company-contact" }
     ]
   }
 ]
@@ -85,18 +86,46 @@ function TopBar() {
   )
 }
 
+// Foto de cada opción del mega menú. Decorativa (el enlace ya tiene su texto): alt vacío.
+// Sin foto en la biblioteca de medios, el mismo marcador neutro que usan las plantillas.
+function MenuImage({ slot, className }) {
+  const img = slot && imgs[slot]
+  const base = `${className} overflow-hidden bg-linear-to-br from-[#9DB0BF] to-[#5F7A8E]`
+  return (
+    <span className={base} aria-hidden="true">
+      {img && (
+        <img
+          src={img.src}
+          srcSet={img.srcset || undefined}
+          sizes="(min-width: 1024px) 300px, 100vw"
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      )}
+    </span>
+  )
+}
+
 function MegaPanel({ group, onClose }) {
   const withText = group.items.some(i => i.text)
+  const withImages = group.items.some(i => i.img)
   return (
     <div className="absolute inset-x-0 top-full border-t border-line bg-white shadow-[0_24px_48px_-24px_rgba(10,22,34,0.25)]">
       <div className="container-site grid gap-10 py-10 lg:grid-cols-[1fr_320px]">
         <div>
           <p className="eyebrow text-steel"><span className="text-navy">/</span> {group.label}</p>
-          <ul className={`mt-6 grid gap-x-10 ${withText ? "gap-y-6 md:grid-cols-3" : "gap-y-3 md:grid-cols-3"}`}>
+          <ul
+            className={`mt-6 grid ${
+              withImages && !withText && group.items.length > 3 ? "gap-x-5 gap-y-6 md:grid-cols-3 xl:grid-cols-5" : withText ? "gap-x-8 gap-y-6 md:grid-cols-3" : "gap-x-10 gap-y-3 md:grid-cols-3"
+            }`}
+          >
             {group.items.map(item => (
               <li key={item.label}>
                 <a href={item.href} onClick={onClose} className="group block">
-                  <span className="flex items-center gap-2 font-display text-lg text-ink group-hover:text-navy">
+                  {withImages && <MenuImage slot={item.img} className={`mb-4 block ${withText ? "aspect-[16/9]" : "aspect-[4/3]"}`} />}
+                  <span className={`flex items-center gap-2 font-display text-ink group-hover:text-navy ${withText ? "text-lg" : "text-base leading-snug"}`}>
                     {item.label} <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">&rarr;</span>
                   </span>
                   {item.text && <span className="mt-2 block text-sm leading-relaxed text-steel">{item.text}</span>}
@@ -167,10 +196,11 @@ function MobileMenu({ open, onClose }) {
 function MobileBar() {
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-line bg-white p-2 gap-2 md:hidden" data-loc="sticky_mobile">
-      <a href={d.phoneHref} className="btn btn-ink text-sm">
+      {/* Espaciado más corto que el de los demás CTA: en 390 px "Request Service" no cabe en una línea con 0.12em. */}
+      <a href={d.phoneHref} className="btn btn-ink px-3 text-sm tracking-[0.06em] whitespace-nowrap max-[359px]:text-[13px] max-[359px]:tracking-normal">
         <PhoneIcon /> Call
       </a>
-      <a href={u.contact} className="btn btn-sun text-sm">Request Service</a>
+      <a href={u.contact} className="btn btn-sun px-3 text-sm tracking-[0.06em] whitespace-nowrap max-[359px]:text-[13px] max-[359px]:tracking-normal">Request Service</a>
     </div>
   )
 }

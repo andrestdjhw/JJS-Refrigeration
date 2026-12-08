@@ -7,7 +7,7 @@ $d = jjs_data();
 ?>
 
 <main id="main">
-  <section class="bg-ink text-white" aria-labelledby="page-title" data-loc="contact">
+  <section class="hero-gradient bg-ink text-white" aria-labelledby="page-title" data-loc="contact">
     <div class="container-site flex min-h-[70vh] flex-col justify-center py-24">
       <p class="eyebrow flex items-center gap-3 text-white/70" data-hero-item>
         <span class="size-1.5 rounded-full bg-sun" aria-hidden="true"></span>

@@ -17,8 +17,8 @@ $d = jjs_data();
       array('Request Commercial Service', jjs_contact_url(array('service' => 'repair')), 'sun'),
       array('Call ' . $d['phone'], $d['phoneHref'], 'outline'),
     ),
-    'img' => 'hero-repair',
-    'alt' => 'Technician checking refrigerant pressures on a commercial condensing unit',
+    'img' => 'service-repair', // Foto de stock provisional (la misma del Home). Con foto propia: slot hero-repair, alt "Technician checking refrigerant pressures on a commercial condensing unit"
+    'alt' => 'Technician holding refrigerant gauge hose couplers',
   )); ?>
 
   <!-- Sección 2 — Señales de falla -->

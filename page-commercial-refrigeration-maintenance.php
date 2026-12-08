@@ -17,8 +17,8 @@ $plan_url = jjs_contact_url(array('service' => 'maintenance'));
       array('Ask About a Maintenance Plan', $plan_url, 'sun'),
       array('Call ' . $d['phone'], $d['phoneHref'], 'outline'),
     ),
-    'img' => 'hero-maintenance',
-    'alt' => 'Technician cleaning the condenser coil on a commercial refrigeration unit',
+    'img' => 'service-maintenance', // Foto de stock provisional (la misma del Home). Con foto propia: slot hero-maintenance
+    'alt' => 'Technician brushing debris out of a condensing unit, beside the fan and coil', // Foto de stock provisional. Con foto propia, alt del brief: "Technician cleaning the condenser coil on a commercial refrigeration unit"
   )); ?>
 
   <!-- Sección 2 — Por qué -->
@@ -81,7 +81,7 @@ $plan_url = jjs_contact_url(array('service' => 'maintenance'));
           array('Monthly', 'For grocery stores, high-volume kitchens and multi-location operations.'),
         );
         foreach ($plans as $p) : ?>
-          <div class="flex flex-col border border-line p-8 lg:p-10">
+          <div class="card-shadow flex flex-col border border-line bg-white p-8 lg:p-10">
             <p class="font-mono text-xs tracking-[0.14em] text-steel uppercase">Plan</p>
             <h3 class="mt-3 font-display text-4xl font-light tracking-[-0.03em] text-ink"><?php echo esc_html($p[0]); ?></h3>
             <p class="mt-4 flex-1 text-lg leading-relaxed text-steel"><?php echo esc_html($p[1]); ?></p>

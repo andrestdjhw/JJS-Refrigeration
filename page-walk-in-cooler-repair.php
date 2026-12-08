@@ -16,8 +16,8 @@ $d = jjs_data();
       array('Request Walk-In Repair', jjs_contact_url(array('equipment' => 'walk-in')), 'sun'),
       array('Call ' . $d['phone'], $d['phoneHref'], 'outline'),
     ),
-    'img' => 'hero-walk-in',
-    'alt' => 'Inside a commercial walk-in cooler after repair',
+    'img' => 'equipment-walk-in', // Foto de stock provisional (la misma del Home). Con foto propia: slot hero-walk-in, alt "Inside a commercial walk-in cooler after repair"
+    'alt' => 'Walk-in cooler with stainless steel shelving and an evaporator unit',
   )); ?>
 
   <!-- Sección 2 — Problemas comunes -->

@@ -13,7 +13,7 @@ $links = array(
 ?>
 
 <main id="main">
-  <section class="relative overflow-hidden border-b border-white/10 bg-ink text-white" aria-labelledby="page-title">
+  <section class="hero-gradient relative overflow-hidden border-b border-white/10 bg-ink text-white" aria-labelledby="page-title">
     <div class="container-site grid gap-14 py-20 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:py-32">
       <div>
         <p class="eyebrow flex items-center gap-3 text-white/70" data-hero-item>

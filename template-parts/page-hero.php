@@ -9,9 +9,13 @@ $d    = jjs_data();
 $seo  = jjs_seo_current();
 $crumb = $seo && isset($seo['crumb']) ? $seo['crumb'] : get_the_title();
 ?>
-<section class="relative overflow-hidden bg-ink text-white" aria-labelledby="page-title" data-loc="hero">
-  <div class="container-site grid gap-12 py-16 lg:items-center lg:gap-16 lg:py-24 <?php echo $args['img'] ? 'lg:grid-cols-[1.25fr_1fr]' : ''; ?>">
-    <div>
+<section class="hero-gradient relative overflow-hidden bg-ink text-white" aria-labelledby="page-title" data-loc="hero">
+  <?php if ($args['img']) : ?>
+    <!-- Foto integrada en el fondo (.hero-photo en src/index.css): a la derecha y fundida con el degradado en escritorio; en móvil, detrás de todo y tenue. -->
+    <div class="hero-photo"><?php jjs_image($args['img'], $args['alt'], 'size-full', true, 1600, 1066, '(min-width: 1024px) 62vw, 100vw'); ?></div>
+  <?php endif; ?>
+  <div class="relative container-site py-16 lg:py-24 <?php echo $args['img'] ? 'lg:flex lg:min-h-[34rem] lg:items-center' : ''; ?>">
+    <div class="<?php echo $args['img'] ? 'lg:max-w-[52%]' : ''; ?>">
       <nav aria-label="Breadcrumb" class="font-mono text-xs text-white/50" data-hero-item>
         <ol class="flex flex-wrap gap-2">
           <li><a href="<?php echo esc_url(home_url('/')); ?>" class="hover:text-white">Home</a></li>
@@ -43,9 +47,6 @@ $crumb = $seo && isset($seo['crumb']) ? $seo['crumb'] : get_the_title();
       <?php endif; ?>
     </div>
 
-    <?php if ($args['img']) : ?>
-      <div data-hero-item><?php jjs_image($args['img'], $args['alt'], 'aspect-[4/3] w-full lg:aspect-[4/5]', true, 1200, 1500); ?></div>
-    <?php endif; ?>
   </div>
 </section>
 

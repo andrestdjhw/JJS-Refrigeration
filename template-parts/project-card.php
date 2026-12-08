@@ -4,7 +4,7 @@
  */
 $p = $args['project'];
 ?>
-<article class="flex flex-col border border-line bg-white" data-types="<?php echo esc_attr(implode(' ', $p['types'])); ?>">
+<article class="card-shadow flex flex-col border border-line bg-white" data-types="<?php echo esc_attr(implode(' ', $p['types'])); ?>">
   <div class="grid <?php echo $p['before'] ? 'grid-cols-2 gap-px bg-line' : ''; ?>">
     <?php if ($p['before']) : ?>
       <figure class="relative">

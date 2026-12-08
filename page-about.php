@@ -12,11 +12,13 @@ $d = jjs_data();
     'eyebrow'  => 'About',
     'title'    => "About JJ's Refrigeration",
     'subtitle' => 'A commercial and industrial refrigeration contractor based in Norwalk, built on referrals from the businesses we work for.',
+    'img'      => 'company-about', // Foto de stock provisional, sin personas (nunca stock para Juan ni el equipo).
+    'alt'      => 'Commercial condensing units and insulated refrigerant lines on a rooftop',
   )); ?>
 
   <!-- Sección 2 — Historia -->
   <section class="py-24 lg:py-32" aria-labelledby="story-title">
-    <div class="container-site grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+    <div class="container-site grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-20">
       <div>
         <p class="eyebrow text-steel"><span class="text-navy">/</span> Our story</p>
         <h2 id="story-title" class="mt-4 h2 text-ink">How we <strong class="font-semibold">got here</strong></h2>
@@ -42,7 +44,7 @@ $d = jjs_data();
         </dl>
       </div>
       <div data-anim="fade-up">
-        <?php jjs_image('juan', "Juan, owner of JJ's Refrigeration", 'aspect-[4/5] w-full'); /* TODO [CONFIRMAR]: apellido en el alt. */ ?>
+        <?php jjs_image('juan', "Juan, owner of JJ's Refrigeration", 'aspect-[4/3] w-full object-top'); /* TODO [CONFIRMAR]: apellido en el alt. */ ?>
       </div>
     </div>
   </section>

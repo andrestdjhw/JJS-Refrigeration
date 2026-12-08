@@ -26,7 +26,7 @@ $current = untrailingslashit(get_permalink());
   <div class="container-site">
     <p class="eyebrow text-steel"><span class="text-navy">/</span> <?php echo esc_html($eyebrow); ?></p>
     <h2 id="related-<?php echo esc_attr($args['type']); ?>" class="mt-4 h2 max-w-3xl text-ink"><?php echo esc_html($title); ?></h2>
-    <div class="mt-12 grid border border-line md:grid-cols-3" data-anim-stagger>
+    <div class="card-shadow mt-12 grid border border-line bg-white md:grid-cols-3" data-anim-stagger>
       <?php foreach ($cards as $i => $c) :
         $is_current = untrailingslashit($c[2]) === $current; ?>
         <a href="<?php echo esc_url($c[2]); ?>" class="group flex flex-col p-8 hover:bg-ice <?php echo $i > 0 ? 'border-t border-line md:border-t-0 md:border-l' : ''; ?>" <?php echo $is_current ? 'aria-current="page"' : ''; ?>>

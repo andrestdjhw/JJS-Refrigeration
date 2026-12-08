@@ -17,8 +17,8 @@ $quote_url = jjs_contact_url(array('service' => 'installation'));
       array('Request a Project Quote', $quote_url, 'sun'),
       array('Call ' . $d['phone'], $d['phoneHref'], 'outline'),
     ),
-    'img' => 'hero-installation',
-    'alt' => "New walk-in cooler installed by JJ's Refrigeration",
+    'img' => 'service-installation', // Foto de stock provisional (la misma del Home). Con foto propia: slot hero-installation, alt "New walk-in cooler installed by JJ's Refrigeration"
+    'alt' => 'Evaporator unit mounted on the ceiling of a new cold room',
   )); ?>
 
   <!-- Sección 2 — Qué instalamos -->
@@ -47,11 +47,11 @@ $quote_url = jjs_contact_url(array('service' => 'installation'));
     'title_bold'  => 'works',
     'text'        => '',
     'steps'       => array(
-      array('title' => 'Site visit and needs.', 'text' => 'We look at your space, your volume and how your team uses the equipment.'),
-      array('title' => 'Sizing and quote.', 'text' => 'You get a written quote with equipment, scope and timeline.'),
-      array('title' => 'Installation.', 'text' => 'We coordinate with your contractor and work around your schedule.'),
-      array('title' => 'Start-up and handoff.', 'text' => 'We test, set temperatures and show your team how to keep it running.'),
-      array('title' => 'Maintenance from day one.', 'text' => 'Optional maintenance plan to protect the investment.'),
+      array('title' => 'Site visit and needs.', 'text' => 'We look at your space, your volume and how your team uses the equipment.', 'icon' => 'pin'),
+      array('title' => 'Sizing and quote.', 'text' => 'You get a written quote with equipment, scope and timeline.', 'icon' => 'file'),
+      array('title' => 'Installation.', 'text' => 'We coordinate with your contractor and work around your schedule.', 'icon' => 'wrench'),
+      array('title' => 'Start-up and handoff.', 'text' => 'We test, set temperatures and show your team how to keep it running.', 'icon' => 'thermometer'),
+      array('title' => 'Maintenance from day one.', 'text' => 'Optional maintenance plan to protect the investment.', 'icon' => 'shield'),
     ),
   )); ?>
 

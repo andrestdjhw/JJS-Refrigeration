@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Pantallas de poca altura (laptops de 720–880 px): `short:` compacta el hero del Home para que quepa en la pantalla. */
+@custom-variant short (@media (max-height: 880px));
+
 /* Fuentes servidas desde el tema (rutas relativas a build/index.css) */
 @font-face {
   font-family: "Inter";
@@ -248,6 +251,7 @@ html { scroll-padding-top: calc(88px + var(--jjs-admin-bar)); }
 
 /* Sonar del mapa de cobertura: estela que se desvanece detrás del borde de ataque (a 0deg); gira con GSAP. */
 .sonar-sweep {
+  will-change: transform;
   background: conic-gradient(from 0deg, rgb(245 183 0 / 0) 0deg 250deg, rgb(245 183 0 / 0.04) 290deg, rgb(245 183 0 / 0.28) 358deg, rgb(245 183 0 / 0.85) 359.5deg, rgb(245 183 0 / 0) 360deg);
   pointer-events: none;
 }
@@ -264,3 +268,173 @@ html { scroll-padding-top: calc(88px + var(--jjs-admin-bar)); }
 }
 .legal a:hover { color: var(--color-navy); }
 .legal strong { color: var(--color-ink); }
+
+/* Tarjetas que giran (Home, enrutador): las dos caras ocupan la misma celda de la grilla, así la tarjeta toma la
+   altura de la cara más alta. El giro lo hace GSAP (src/scripts/flipCards.js) sobre .flip-inner. */
+.flip-card {
+  perspective: 1400px;
+}
+.flip-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.flip-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+  pointer-events: none;
+}
+.flip-card.is-flipped .flip-back {
+  pointer-events: auto;
+}
+.flip-card.is-flipped .flip-front {
+  pointer-events: none;
+}
+.flip-hint {
+  transition: transform 600ms ease, background-color 600ms ease, color 600ms ease;
+}
+.flip-card:hover .flip-hint {
+  transform: rotate(-90deg);
+  background-color: var(--color-sun);
+  border-color: var(--color-sun);
+  color: var(--color-ink);
+}
+
+/* Secciones de fondo blanco (sin clase bg-*): difuminado azul muy ligero en dos esquinas para que no se vean planas.
+   Las secciones pares lo llevan en las esquinas opuestas, así no se repite igual al bajar. */
+main section:not([class*="bg-"]):not(section section) {
+  background-color: var(--color-white);
+  background-image:
+    radial-gradient(55% 60% at 100% 0%, rgb(30 63 122 / 0.07), transparent 70%),
+    radial-gradient(45% 55% at 0% 100%, rgb(94 140 190 / 0.08), transparent 70%);
+}
+main section:not([class*="bg-"]):not(section section):nth-of-type(even) {
+  background-image:
+    radial-gradient(55% 60% at 0% 0%, rgb(30 63 122 / 0.07), transparent 70%),
+    radial-gradient(45% 55% at 100% 100%, rgb(94 140 190 / 0.08), transparent 70%);
+}
+
+/* Sombra de tarjetas: suave, con tinte azul. En enlaces sube un poco al pasar el cursor. */
+.card-shadow,
+.flip-face {
+  box-shadow: 0 1px 2px rgb(10 22 34 / 0.05), 0 14px 36px -14px rgb(30 63 122 / 0.22);
+}
+.card-shadow {
+  transition: box-shadow 0.3s ease;
+}
+a.card-shadow:hover,
+a.card-shadow:focus-visible,
+.card-shadow:has(a:hover) {
+  box-shadow: 0 2px 4px rgb(10 22 34 / 0.06), 0 22px 48px -16px rgb(30 63 122 / 0.32);
+}
+
+/* Heros de las páginas internas: degradado de tres azules de la paleta (ink → ink-2 → navy), con un brillo navy
+   suave detrás de la foto. Lleva también bg-ink como color de respaldo. */
+.hero-gradient {
+  background-image:
+    radial-gradient(60% 80% at 85% 20%, rgb(30 63 122 / 0.55), transparent 70%),
+    linear-gradient(120deg, var(--color-ink) 0%, var(--color-ink-2) 50%, var(--color-navy) 100%);
+}
+
+/* Foto integrada en el fondo del hero interno (template-parts/page-hero.php y Contact).
+   Móvil: detrás de todo el hero, tenue, para que el texto se lea. Escritorio: ocupa la parte derecha y se funde
+   hacia la izquierda y hacia abajo con el degradado azul (.hero-gradient), sin recuadro. */
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero-photo > img,
+.hero-photo > div {
+  width: 100%;
+  height: 100%;
+  opacity: 0.22;
+}
+@media (min-width: 1024px) {
+  .hero-photo {
+    left: auto;
+    width: 62%;
+  }
+  .hero-photo > img,
+  .hero-photo > div {
+    opacity: 0.85;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to top, transparent 0%, #000 30%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 55%), linear-gradient(to top, transparent 0%, #000 30%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+
+/* Franja azul con degradado en movimiento continuo (Credentials del Home). Los azules de la paleta se desplazan
+   despacio de lado a lado. Se mueve con transform en un pseudo-elemento (lo hace la GPU, sin repintar) y se pausa
+   fuera de pantalla (.is-offscreen, src/scripts/perf.js). Con "reducir movimiento" queda quieto. */
+.flow-gradient {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.flow-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: -1;
+  width: 200%;
+  background-image: linear-gradient(110deg, var(--color-ink-2) 0%, var(--color-navy) 12.5%, #2B5AA8 25%, var(--color-navy) 37.5%, var(--color-ink-2) 50%, var(--color-navy) 62.5%, #2B5AA8 75%, var(--color-navy) 87.5%, var(--color-ink-2) 100%);
+  will-change: transform;
+  animation: flow-gradient 18s linear infinite;
+}
+.flow-gradient.is-offscreen::before {
+  animation-play-state: paused;
+}
+@keyframes flow-gradient {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-gradient::before { animation: none; }
+}
+
+/* How we work (template-parts/how-we-work.php + src/scripts/process.js).
+   Panel oscuro: rejilla de puntos y un brillo navy al centro. Tarjetas: el paso activo (.is-active) lleva borde navy
+   a la izquierda, número sólido e ícono oscuro girado; los demás, número en contorno y texto tenue. Sin JS no hay
+   .is-live y todas las tarjetas se ven completas. */
+.process-panel {
+  background-image:
+    radial-gradient(55% 55% at 50% 48%, rgb(30 63 122 / 0.65), transparent 70%),
+    radial-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: auto, 18px 18px;
+}
+.process-card {
+  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+}
+.process-num {
+  color: var(--color-ink);
+  transition: color 0.4s ease;
+}
+.process-copy {
+  transition: opacity 0.4s ease;
+}
+.process-icon {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.5s ease;
+}
+[data-process].is-live .process-card:not(.is-active) .process-num {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(94 115 131 / 0.45);
+}
+[data-process].is-live .process-card:not(.is-active) .process-copy {
+  opacity: 0.5;
+}
+.process-card.is-active {
+  border-color: rgb(30 63 122 / 0.35);
+  box-shadow: inset 4px 0 0 var(--color-navy), 0 2px 4px rgb(10 22 34 / 0.06), 0 22px 48px -16px rgb(30 63 122 / 0.32);
+}
+.process-card.is-active .process-icon {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-sun);
+  transform: rotate(-6deg);
+}

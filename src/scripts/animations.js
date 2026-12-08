@@ -1,5 +1,5 @@
 // Animaciones GSAP — discretas, como pide el brief (sección 5, v2): aparecer al hacer scroll, cifras que cuentan,
-// línea del proceso que se dibuja. Nada de rebotes. Con "reducir movimiento" activado no se anima nada.
+// proceso de How we work (src/scripts/process.js). Nada de rebotes. Con "reducir movimiento" activado no se anima nada.
 // Las animaciones de scroll se repiten cada vez que se vuelve a una sección (ver replay()).
 //
 // Marcado en las plantillas PHP:
@@ -10,7 +10,7 @@
 //   data-anim-stagger     → sus hijos aparecen en cascada (los hijos con data-anim-skip no se animan)
 //   data-hero-item        → entrada al cargar la página (el H1 no se anima: es el LCP)
 //   data-count="12" data-decimals="1" → cuenta de 0 al valor (el HTML ya trae el valor final, por SEO y sin JS)
-//   data-anim-line / data-anim-dot    → línea y puntos de How we work
+//   How we work (línea y pasos del proceso) → src/scripts/process.js
 //   data-anim-map         → anillos (.ring) y ciudades (.city) del mapa de cobertura
 
 import { gsap } from "gsap"
@@ -117,17 +117,6 @@ function counters() {
   })
 }
 
-function processLines() {
-  gsap.utils.toArray("[data-anim-line]").forEach(line => {
-    const wrap = line.parentElement
-    const tl = gsap.timeline({ paused: true })
-    tl.from(line, { scaleX: 0, transformOrigin: "left center", duration: 1.4, ease: "power2.inOut" })
-    const dots = wrap.querySelectorAll("[data-anim-dot]")
-    if (dots.length) tl.from(dots, { scale: 0, duration: 0.4, ease: "power2.out", stagger: 0.3 }, 0.1)
-    replay(wrap, tl, "top 85%")
-  })
-}
-
 function maps() {
   gsap.utils.toArray("[data-anim-map]").forEach(svg => {
     const tl = gsap.timeline({ paused: true })
@@ -145,7 +134,6 @@ export function initAnimations() {
     fadeUps()
     staggers()
     counters()
-    processLines()
     maps()
   })
 

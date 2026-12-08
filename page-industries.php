@@ -60,10 +60,12 @@ $industries[] = array(
     'eyebrow'  => 'Industries',
     'title'    => 'Commercial Refrigeration for the Businesses That Depend on It',
     'subtitle' => "Every operation uses cold storage differently. Here's how we work with yours.",
+    'img'      => 'industry-restaurants', // Foto de stock provisional (la misma del Home).
+    'alt'      => '',
   )); ?>
 
   <!-- Índice con anclas -->
-  <nav class="sticky top-[calc(72px+var(--jjs-admin-bar))] z-30 border-b border-line bg-white/95 backdrop-blur lg:top-[calc(88px+var(--jjs-admin-bar))]" aria-label="Industries">
+  <nav class="sticky top-[calc(72px+var(--jjs-admin-bar))] z-30 border-b border-line bg-white lg:top-[calc(88px+var(--jjs-admin-bar))]" aria-label="Industries">
     <ul class="container-site flex gap-1 overflow-x-auto py-3" data-anim-stagger>
       <?php foreach ($industries as $i => $ind) : ?>
         <li class="shrink-0">

@@ -15,7 +15,7 @@ $items[] = array('12+ years of experience', '24/7 emergency service', '');
 ?>
 <section class="py-20 lg:py-24" aria-labelledby="credentials-title">
   <div class="container-site">
-    <div class="border border-ink p-8 lg:p-12">
+    <div class="card-shadow border border-ink bg-white p-8 lg:p-12">
       <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div>
           <p class="eyebrow text-steel"><span class="text-navy">/</span> Verifiable</p>

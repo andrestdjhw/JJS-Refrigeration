@@ -16,8 +16,8 @@ $d = jjs_data();
       array('Request Reach-In Repair', jjs_contact_url(array('equipment' => 'reach-in')), 'sun'),
       array('Call ' . $d['phone'], $d['phoneHref'], 'outline'),
     ),
-    'img' => 'hero-reach-in',
-    'alt' => 'Commercial reach-in refrigerator in a restaurant kitchen',
+    'img' => 'equipment-reach-in', // Foto de stock provisional (la misma del Home). Con foto propia: slot hero-reach-in, alt "Commercial reach-in refrigerator in a restaurant kitchen"
+    'alt' => 'Stainless steel undercounter refrigerator in a commercial kitchen',
   )); ?>
 
   <!-- Sección 2 — Problemas comunes -->

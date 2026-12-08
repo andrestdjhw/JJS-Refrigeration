@@ -45,7 +45,35 @@ function jjs_script_data() {
     'isProduction'  => wp_get_environment_type() === 'production',
     'logoUrl'       => get_theme_file_uri('/assets/images/logo-mark.svg'),
     'urls'          => $urls,
+    'menuImages'    => (object) jjs_menu_images(),
   );
+}
+
+/**
+ * Fotos del mega menú (Navbar): las mismas que usa el Home, por slot (biblioteca de medios o, si no está ahí,
+ * la versión optimizada del tema). Sin ninguna de las dos, el menú muestra el marcador neutro.
+ */
+function jjs_menu_images() {
+  $slots = array(
+    'service-repair', 'service-maintenance', 'service-installation',
+    'equipment-walk-in', 'equipment-ice-machine', 'equipment-reach-in',
+    'industry-restaurants', 'industry-grocery', 'industry-manufacturing', 'industry-hotels', 'industry-contractors', 'industry-institutions',
+    'company-about', 'company-service-area', 'company-contact',
+  );
+  $out = array();
+  foreach ($slots as $slot) {
+    $id  = jjs_media_id($slot);
+    $img = $id ? wp_get_attachment_image_src($id, 'medium_large') : false;
+    if ($img) {
+      $out[$slot] = array('src' => $img[0], 'srcset' => (string) wp_get_attachment_image_srcset($id, 'medium_large'));
+      continue;
+    }
+    // Sin foto en la biblioteca: la versión optimizada del tema (assets/images/{slot}-800.webp).
+    if (file_exists(get_theme_file_path("/assets/images/{$slot}-800.webp"))) {
+      $out[$slot] = array('src' => jjs_asset_url("/assets/images/{$slot}-800.webp"), 'srcset' => '');
+    }
+  }
+  return $out;
 }
 
 /** Precarga de las fuentes del tema (evita saltos de texto). */

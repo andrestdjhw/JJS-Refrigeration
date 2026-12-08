@@ -69,6 +69,7 @@ $show_filter = count($projects) >= 6;
           <div class="mt-10"><?php echo do_shortcode($d['reviewsShortcode']); ?></div>
         <?php else : ?>
           <!-- TODO [PENDIENTE]: reseñas reales de Google, textuales, con el widget de Trustindex (site-data.php reviewsShortcode). -->
+          <?php get_template_part('template-parts/reviews-demo'); /* Solo fuera de producción. */ ?>
         <?php endif; ?>
         <?php if ($d['reviewUrl']) : ?>
           <a href="<?php echo esc_url($d['reviewUrl']); ?>" target="_blank" rel="noopener" class="btn btn-outline-dark mt-8">Leave a review on Google</a>

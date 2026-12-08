@@ -23,6 +23,8 @@ if (jjs_claim('inland_empire')) $groups[] = array('Inland Empire', array('Ontari
     'eyebrow'  => 'Service Area',
     'title'    => 'Commercial Refrigeration Service Within 50 Miles of Norwalk',
     'subtitle' => 'Full repair and maintenance service across Los Angeles County and Orange County. Installations and multi-location accounts beyond that, by project.',
+    'img'      => 'company-service-area', // Foto de stock provisional.
+    'alt'      => 'Los Angeles at dusk, with a freeway leading to downtown',
   )); ?>
 
   <!-- Sección 2 — Mapa: radio de 50 mi alrededor de Norwalk (con los anillos de 75 y 100 mi del Home). -->

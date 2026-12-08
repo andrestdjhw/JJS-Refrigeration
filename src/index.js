@@ -10,6 +10,10 @@ import { initClickTracking, initAttribution } from "./scripts/analytics"
 import { initAnimations } from "./scripts/animations"
 import { initProjectFilter } from "./scripts/projectFilter"
 import { initSonar } from "./scripts/sonar"
+import { initFlipCards } from "./scripts/flipCards"
+import { initMarquee } from "./scripts/marquee"
+import { initProcess } from "./scripts/process"
+import { initOffscreenPause } from "./scripts/perf"
 
 // Monta un componente React en un contenedor del template PHP, si existe.
 function mount(selector, Component) {
@@ -26,6 +30,10 @@ mount("#jjs-contact-form", ContactForm)
 initTabs()
 initProjectFilter()
 initSonar()
+initFlipCards()
+initMarquee()
+initProcess()
+initOffscreenPause()
 initAttribution()
 initClickTracking()
 initAnimations()

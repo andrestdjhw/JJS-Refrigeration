@@ -16,8 +16,8 @@ $d = jjs_data();
       array('Request Ice Machine Repair', jjs_contact_url(array('equipment' => 'ice-machine')), 'sun'),
       array('Call ' . $d['phone'], $d['phoneHref'], 'outline'),
     ),
-    'img' => 'hero-ice-machine',
-    'alt' => 'Technician repairing a commercial ice machine',
+    'img' => 'equipment-ice-machine', // Foto de stock provisional (la misma del Home). Con foto propia: slot hero-ice-machine
+    'alt' => 'Stainless steel scoop in a bin of ice cubes', // Foto de stock provisional. Con foto propia, alt del brief: "Technician repairing a commercial ice machine"
   )); ?>
 
   <!-- Sección 2 — Problemas comunes -->
