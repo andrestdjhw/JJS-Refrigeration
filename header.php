@@ -3,11 +3,14 @@
   <head>
     <meta charset="<?php bloginfo('charset'); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>(function(d){if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.documentElement.classList.add('jjs-anim');setTimeout(function(){d.documentElement.classList.add('jjs-anim-done')},2500)})(document)</script>
     <?php wp_head(); ?>
   </head>
   <body <?php body_class(); ?>>
-    <div class="bg-gray-300">
-      <div class="max-w-4xl mx-auto mb-5 px-4">
-        <h1 class="text-3xl py-10"><a href="<?php echo get_home_url(); ?>" class="hover:text-blue-500">Welcome To Our Header!</a></h1>
-      </div>
+    <?php wp_body_open(); ?>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+
+    <!-- Navbar (React). display:contents para que el header sticky se pegue al body. El placeholder reserva la altura hasta que React monta. -->
+    <div id="jjs-navbar" class="contents">
+      <div class="h-[72px] border-b border-line md:h-[104px] lg:h-[120px]" aria-hidden="true"></div>
     </div>

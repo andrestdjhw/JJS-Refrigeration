@@ -1,15 +1,67 @@
 <?php
 
-function boilerplate_load_assets() {
-  wp_enqueue_script('ourmainjs', get_theme_file_uri('/build/index.js'), array('wp-element', 'react-jsx-runtime'), '1.0', true);
-  wp_enqueue_style('ourmaincss', get_theme_file_uri('/build/index.css'));
+require_once get_theme_file_path('/inc/site-data.php');
+require_once get_theme_file_path('/inc/helpers.php');
+require_once get_theme_file_path('/inc/seo.php');
+require_once get_theme_file_path('/inc/analytics.php');
+require_once get_theme_file_path('/inc/projects.php');
+
+function jjs_load_assets() {
+  $asset_file = get_theme_file_path('/build/index.asset.php');
+  $asset      = file_exists($asset_file) ? require $asset_file : array('dependencies' => array(), 'version' => wp_get_theme()->get('Version'));
+
+  wp_enqueue_script('jjs-main-js', get_theme_file_uri('/build/index.js'), $asset['dependencies'], $asset['version'], true);
+  wp_add_inline_script('jjs-main-js', 'window.jjsData = ' . wp_json_encode(jjs_script_data()) . ';', 'before');
+
+  wp_enqueue_style('jjs-main-css', get_theme_file_uri('/build/index.css'), array(), filemtime(get_theme_file_path('/build/index.css')));
 }
 
-add_action('wp_enqueue_scripts', 'boilerplate_load_assets');
+add_action('wp_enqueue_scripts', 'jjs_load_assets');
 
-function boilerplate_add_support() {
+/** Datos que reciben los componentes React (Navbar, Footer, Chatbot, ContactForm). */
+function jjs_script_data() {
+  $d = jjs_data();
+  $keys = array('repair', 'maintenance', 'installation', 'walk-in', 'ice-machine', 'reach-in', 'industries', 'our-work', 'about', 'service-area', 'contact', 'thank-you', 'privacy', 'terms');
+  $urls = array('home' => home_url('/'));
+  foreach ($keys as $k) $urls[$k] = jjs_url($k);
+
+  return array(
+    'name'          => $d['name'],
+    'tagline'       => $d['tagline'],
+    'phone'         => $d['phone'],
+    'phoneHref'     => $d['phoneHref'],
+    'email'         => $d['email'],
+    'address'       => $d['address'],
+    'mapsUrl'       => $d['mapsUrl'],
+    'licenseNumber' => $d['licenseNumber'],
+    'insured'       => $d['insured'],
+    'officeHours'   => $d['officeHours'],
+    'spanish'       => $d['spanish'],
+    'social'        => (object) $d['social'],
+    'reviewUrl'     => $d['reviewUrl'],
+    'googleProfileUrl' => $d['googleProfileUrl'],
+    'emailjs'       => $d['emailjs'],
+    'recaptchaSiteKey' => $d['recaptchaSiteKey'],
+    'isProduction'  => wp_get_environment_type() === 'production',
+    'logoUrl'       => get_theme_file_uri('/assets/images/logo-mark.svg'),
+    'urls'          => $urls,
+  );
+}
+
+/** Precarga de las fuentes del tema (evita saltos de texto). */
+add_action('wp_head', function () {
+  foreach (array('inter-latin-wght-normal', 'inter-tight-latin-wght-normal') as $font) {
+    printf(
+      "<link rel=\"preload\" href=\"%s\" as=\"font\" type=\"font/woff2\" crossorigin>\n",
+      esc_url(get_theme_file_uri("/assets/fonts/{$font}.woff2"))
+    );
+  }
+}, 2);
+
+function jjs_theme_support() {
   add_theme_support('title-tag');
   add_theme_support('post-thumbnails');
+  add_theme_support('html5', array('search-form', 'gallery', 'caption', 'style', 'script'));
 }
 
-add_action('after_setup_theme', 'boilerplate_add_support');
+add_action('after_setup_theme', 'jjs_theme_support');

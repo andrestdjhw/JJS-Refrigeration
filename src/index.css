@@ -1,2 +1,266 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+
+/* Fuentes servidas desde el tema (rutas relativas a build/index.css) */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/inter-tight-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("../assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* Dirección visual v2 con colores del logo (BRIEF sección 5). Sin rojo. */
+@theme {
+  --color-ink: #0A1622;
+  --color-ink-2: #13273A;
+  --color-ice: #F3F7FA;
+  --color-line: #D6E1E8;
+  --color-steel: #5E7383;
+  --color-navy: #1E3F7A;
+  --color-sun: #F5B700;
+  --color-sun-dark: #DCA400;
+  --color-white: #FFFFFF;
+
+  --font-display: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: var(--font-body);
+
+  --radius-xs: 2px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white pb-16 font-body text-ink antialiased md:pb-0;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sun;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-[1440px] px-3.5 sm:px-5.5 lg:px-13.5; /* márgenes laterales: 14 / 22 / 54 px */
+  }
+  .eyebrow {
+    @apply font-mono text-xs tracking-[0.14em] uppercase;
+  }
+  .h1 {
+    @apply text-[2.75rem] leading-[1.02] font-light tracking-[-0.035em] sm:text-6xl lg:text-[76px];
+  }
+  .h2 {
+    @apply text-[2.25rem] leading-[1.05] font-light tracking-[-0.03em] sm:text-5xl lg:text-[54px];
+  }
+  .h3 {
+    @apply text-2xl leading-tight font-normal tracking-[-0.02em] lg:text-[28px];
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xs px-6 text-base font-semibold transition-colors;
+  }
+  /*
+   * From Uiverse.io by vikiWayne - https://uiverse.io/vikiWayne/slimy-horse-19
+   * MIT License, Copyright (c) vikiWayne (Vaisakh)
+   *
+   * Botones CTA: contorno de 2 px; al pasar el cursor (o con el foco del teclado) una franja inclinada llena el botón
+   * desde la izquierda, el texto cambia de color, el botón crece un 10 % y aparece una sombra. 1000 ms, como el original.
+   * Adaptado al tema:
+   * - Colores de la paleta por variante (--btn-*): cada botón se llena con su color "opuesto".
+   * - Solo se transicionan las propiedades del efecto (no "all"), para no frenar las animaciones GSAP de entrada.
+   * - Crecimiento con la propiedad `scale` (con !important: GSAP deja `scale: none` en línea en los botones que anima),
+   *   que se suma al transform de GSAP sin pisarlo.
+   * - isolation: isolate mantiene la franja (z-index -1) encima del fondo del botón y debajo del texto.
+   * - Mayúsculas en negrita con espaciado de 0.12em (el original usa 5px, que desborda los botones largos en móvil).
+   */
+  .btn-sun,
+  .btn-ink,
+  .btn-outline-light,
+  .btn-outline-dark {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.9375rem;
+    color: var(--btn-text);
+    background-color: var(--btn-bg);
+    outline: 2px solid var(--btn-ring);
+    outline-offset: 0;
+    transition:
+      color 1000ms,
+      scale 1000ms,
+      box-shadow 1000ms,
+      outline-color 1000ms;
+  }
+  .btn-sun::before,
+  .btn-ink::before,
+  .btn-outline-light::before,
+  .btn-outline-dark::before {
+    content: "";
+    position: absolute;
+    left: -50px;
+    top: 0;
+    width: 0;
+    height: 100%;
+    background-color: var(--btn-fill);
+    transform: skewX(45deg);
+    z-index: -1;
+    transition: width 1000ms;
+  }
+  :is(.btn-sun, .btn-ink, .btn-outline-light, .btn-outline-dark):is(:hover, :focus-visible):not(:disabled) {
+    color: var(--btn-fill-text);
+    scale: 1.1 !important; /* GSAP deja `scale: none` en línea en los botones que anima al entrar */
+    outline-color: var(--btn-ring-hover);
+    box-shadow: 4px 5px 17px -4px var(--btn-shadow);
+  }
+  :is(.btn-sun, .btn-ink, .btn-outline-light, .btn-outline-dark):is(:hover, :focus-visible):not(:disabled)::before {
+    width: 250%;
+  }
+  :is(.btn-sun, .btn-ink, .btn-outline-light, .btn-outline-dark):focus-visible {
+    outline-offset: 3px;
+  }
+  /* En grupos de botones, cada uno crece hacia el lado contrario a su vecino para no taparlo
+     (el primero hacia la izquierda, el último hacia la derecha). */
+  :is(.btn-sun, .btn-ink, .btn-outline-light, .btn-outline-dark):first-child:not(:only-child) {
+    transform-origin: right center;
+  }
+  :is(.btn-sun, .btn-ink, .btn-outline-light, .btn-outline-dark):last-child:not(:only-child) {
+    transform-origin: left center;
+  }
+
+  .btn-sun {
+    --btn-bg: var(--color-sun);
+    --btn-text: var(--color-ink);
+    --btn-ring: var(--color-sun);
+    --btn-ring-hover: var(--color-sun-dark);
+    --btn-fill: var(--color-ink);
+    --btn-fill-text: var(--color-sun);
+    --btn-shadow: rgb(10 22 34 / 0.55);
+  }
+  .btn-ink {
+    --btn-bg: var(--color-ink);
+    --btn-text: #fff;
+    --btn-ring: var(--color-ink);
+    --btn-ring-hover: var(--color-sun-dark);
+    --btn-fill: var(--color-sun);
+    --btn-fill-text: var(--color-ink);
+    --btn-shadow: rgb(10 22 34 / 0.45);
+  }
+  .btn-outline-dark {
+    --btn-bg: transparent;
+    --btn-text: var(--color-ink);
+    --btn-ring: var(--color-ink);
+    --btn-ring-hover: var(--color-navy);
+    --btn-fill: var(--color-ink);
+    --btn-fill-text: #fff;
+    --btn-shadow: rgb(10 22 34 / 0.45);
+  }
+  .btn-outline-light {
+    --btn-bg: transparent;
+    --btn-text: #fff;
+    --btn-ring: rgb(255 255 255 / 0.6);
+    --btn-ring-hover: #fff;
+    --btn-fill: #fff;
+    --btn-fill-text: var(--color-ink);
+    --btn-shadow: rgb(0 0 0 / 0.5);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(.btn-sun, .btn-ink, .btn-outline-light, .btn-outline-dark),
+    :is(.btn-sun, .btn-ink, .btn-outline-light, .btn-outline-dark)::before {
+      transition: none;
+    }
+    :is(.btn-sun, .btn-ink, .btn-outline-light, .btn-outline-dark):is(:hover, :focus-visible) {
+      scale: none !important;
+    }
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-2 font-semibold;
+  }
+  .mono-list > li {
+    @apply border-b border-line py-2.5 font-mono text-[13px] text-ink;
+  }
+  .mono-list {
+    @apply border-t border-line;
+  }
+}
+
+/* FAQ nativo con <details> */
+details summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Solo local/staging: contenido [CONFIRMAR] pendiente de Juan (en producción no se imprime). */
+[data-unconfirmed] {
+  outline: 2px dashed var(--color-sun);
+  outline-offset: 4px;
+}
+
+/* Cambio de pestaña en Equipment */
+@media (prefers-reduced-motion: no-preference) {
+  [role="tabpanel"]:not([hidden]) {
+    animation: jjs-panel-in 0.45s ease-out;
+  }
+}
+@keyframes jjs-panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* H1 animado: oculto hasta que SplitText lo parte (evita que se vea, desaparezca y vuelva a entrar).
+   La clase jjs-anim la pone el <head> solo si hay JS y no se pidió "reducir movimiento"; jjs-anim-done es el seguro a 2.5 s. */
+.jjs-anim [data-split-hero]:not(.is-split) { visibility: hidden; }
+.jjs-anim-done [data-split-hero] { visibility: visible; }
+
+/* Barra de admin de WordPress (solo con sesión iniciada). Mide 32 px; 46 px hasta 782 px de ancho;
+   en 600 px o menos se desplaza con la página, así que no hay que dejarle espacio al header fijo. */
+:root { --jjs-admin-bar: 0px; }
+:root:has(body.admin-bar) { --jjs-admin-bar: 32px; }
+@media (max-width: 782px) { :root:has(body.admin-bar) { --jjs-admin-bar: 46px; } }
+@media (max-width: 600px) { :root:has(body.admin-bar) { --jjs-admin-bar: 0px; } }
+
+/* Las anclas (p. ej. /industries/#hotels) no quedan debajo del header fijo. */
+html { scroll-padding-top: calc(88px + var(--jjs-admin-bar)); }
+
+/* Sonar del mapa de cobertura: estela que se desvanece detrás del borde de ataque (a 0deg); gira con GSAP. */
+.sonar-sweep {
+  background: conic-gradient(from 0deg, rgb(245 183 0 / 0) 0deg 250deg, rgb(245 183 0 / 0.04) 290deg, rgb(245 183 0 / 0.28) 358deg, rgb(245 183 0 / 0.85) 359.5deg, rgb(245 183 0 / 0) 360deg);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sonar-sweep { transform: rotate(40deg); }
+}
+
+/* Páginas legales: enlaces visibles dentro del texto. */
+.legal a {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.legal a:hover { color: var(--color-navy); }
+.legal strong { color: var(--color-ink); }

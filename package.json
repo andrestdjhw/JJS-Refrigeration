@@ -1,11 +1,11 @@
 {
-  "name": "brads-boilerplate-theme",
+  "name": "jjs-refrigeration-theme",
   "version": "1.0.0",
-  "description": "",
+  "description": "Tema de WordPress para JJ's Refrigeration (React + Tailwind)",
   "main": "index.js",
   "scripts": {
     "preview": "npm-run-all --parallel sync wpstart tailwindwatch",
-    "sync": "browser-sync start -p 'boilerplate-2024.local' --files '**/*.php' 'build/*.js' 'build/*.css'",
+    "sync": "browser-sync start -p 'jjs-refrigeration.local' --files '**/*.php' 'build/*.js' 'build/*.css'",
     "buildwp": "wp-scripts build",
     "build": "npm-run-all --sequential buildwp tailwindbuild",
     "wpstart": "wp-scripts start",
@@ -15,14 +15,18 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "andrestdjhw",
   "license": "ISC",
   "devDependencies": {
+    "@tailwindcss/cli": "^4.0.6",
     "@tailwindcss/typography": "^0.5.16",
     "@wordpress/scripts": "^30.10.0",
     "browser-sync": "^3.0.3",
     "npm-run-all": "^4.1.5",
-    "tailwindcss": "^4.0.6",
-    "@tailwindcss/cli": "^4.0.6"
+    "tailwindcss": "^4.0.6"
+  },
+  "dependencies": {
+    "@emailjs/browser": "^5.0.3",
+    "gsap": "^3.15.1"
   }
 }

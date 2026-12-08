@@ -1,9 +1,11 @@
 /*
-  Theme Name: Brad&rsquo;s Boilerplate Theme Tailwind
-  Author: Brad
-  Author URI: https://github.com/LearnWebCode
+  Theme Name: JJ's Refrigeration
+  Description: Tema personalizado para JJ's Refrigeration. Plantillas PHP con Tailwind CSS y componentes React (Navbar, Footer, Contact Form, Chatbot).
+  Author: andrestdjhw
+  Version: 1.0.0
+  Requires at least: 6.0
+  Requires PHP: 7.4
+  Text Domain: jjs-refrigeration
 */
 
-/* This file only exists for the sake of WordPress recognizing our theme / theme name etc... */
-
-/* We do not include CSS here and also WordPress will not load this file on the front-end */
+/* Este archivo solo existe para que WordPress reconozca el tema. Los estilos se generan en build/index.css con Tailwind. */

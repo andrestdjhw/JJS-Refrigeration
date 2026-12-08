@@ -1,10 +1,31 @@
-import Person from "./scripts/Person"
-import ExampleReactComponent from "./scripts/ExampleReactComponent"
 import React from "react"
 import ReactDOM from "react-dom/client"
+import Navbar from "./components/Navbar"
+import Footer from "./components/Footer"
+import Chatbot from "./components/Chatbot"
+import CookieConsent from "./components/CookieConsent"
+import ContactForm from "./components/ContactForm"
+import { initTabs } from "./scripts/tabs"
+import { initClickTracking, initAttribution } from "./scripts/analytics"
+import { initAnimations } from "./scripts/animations"
+import { initProjectFilter } from "./scripts/projectFilter"
+import { initSonar } from "./scripts/sonar"
 
-const person1 = new Person("Brad")
-if (document.querySelector("#render-react-example-here")) {
-  const root = ReactDOM.createRoot(document.querySelector("#render-react-example-here"))
-  root.render(<ExampleReactComponent />)
+// Monta un componente React en un contenedor del template PHP, si existe.
+function mount(selector, Component) {
+  const el = document.querySelector(selector)
+  if (el) ReactDOM.createRoot(el).render(<Component />)
 }
+
+mount("#jjs-navbar", Navbar)
+mount("#jjs-footer", Footer)
+mount("#jjs-chatbot", Chatbot)
+mount("#jjs-cookies", CookieConsent)
+mount("#jjs-contact-form", ContactForm)
+
+initTabs()
+initProjectFilter()
+initSonar()
+initAttribution()
+initClickTracking()
+initAnimations()

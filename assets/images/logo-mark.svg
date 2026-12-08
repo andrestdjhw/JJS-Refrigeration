@@ -1,0 +1,11 @@
+<!-- PROVISIONAL: aproximación del logo de JJ's (BRIEF 5). Reemplazar por el archivo real en SVG. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" role="img" aria-label="JJ's Refrigeration">
+  <path d="M8 22a24 24 0 0 1 48 0z" fill="#F5B700" stroke="#1E3F7A" stroke-width="2.5"/>
+  <circle cx="23" cy="16" r="6" fill="#fff" stroke="#1E3F7A" stroke-width="2.5"/>
+  <circle cx="41" cy="16" r="6" fill="#fff" stroke="#1E3F7A" stroke-width="2.5"/>
+  <path d="M23 16l3-3M41 16l-3-3" stroke="#1E3F7A" stroke-width="2" stroke-linecap="round"/>
+  <path d="M32 6v3" stroke="#1E3F7A" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="2" y="22" width="60" height="11" rx="1.5" fill="#1E3F7A"/>
+  <path d="M10 33h44v4L32 50 10 37z" fill="#0A1622"/>
+  <path d="M14 38l18 10 18-10" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+</svg>
