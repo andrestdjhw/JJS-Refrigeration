@@ -11,7 +11,7 @@ $args = wp_parse_args(isset($args) ? $args : array(), array(
   'title_bold'  => 'From the first call to the follow-up.',
   'text'        => 'The most common complaints in this industry are poor communication and unexpected charges. Our process is built to remove both.',
   'steps'       => null,
-  'bg'          => 'bg-ice',
+  'bg'          => 'bg-fleet-metal',
 ));
 // Pasos por defecto: versión v2 del Home (mockup-home-v2).
 if ($args['steps'] === null) {

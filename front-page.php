@@ -11,7 +11,7 @@ $d = jjs_data();
 <main id="main">
 
   <!-- ============ HERO (ocupa el alto de la pantalla, menos el header con su borde —73/105/121 px— y, en móvil, la barra fija de 65 px) ============ -->
-  <section class="relative flex min-h-[calc(100svh-158px-var(--jjs-admin-bar))] flex-col bg-ink text-white md:min-h-[calc(100svh-125px-var(--jjs-admin-bar))] lg:min-h-[calc(100svh-153px-var(--jjs-admin-bar))]" aria-labelledby="hero-title" data-loc="hero">
+  <section class="relative flex min-h-[calc(100svh-142px-var(--jjs-admin-bar))] flex-col bg-ink text-white md:min-h-[calc(100svh-109px-var(--jjs-admin-bar))] lg:min-h-[calc(100svh-153px-var(--jjs-admin-bar))]" aria-labelledby="hero-title" data-loc="hero">
     <div class="absolute inset-0 overflow-hidden">
       <?php
       // Video de fondo (assets/videos/hero-home.mp4); sin video, la foto del hero o su marcador.
@@ -29,7 +29,7 @@ $d = jjs_data();
             <span class="size-1.5 rounded-full bg-sun" aria-hidden="true"></span>
             Commercial &amp; industrial refrigeration · Norwalk, CA
           </p>
-          <h1 id="hero-title" class="mt-5 h1 max-w-3xl text-[2.5rem] text-pretty sm:text-6xl lg:mt-6 lg:text-[58px] xl:text-[68px] xl:mid:text-[60px] lg:short:mt-4 lg:short:text-[48px]" data-split-hero>
+          <h1 id="hero-title" class="mt-5 h1 max-w-3xl text-[2.5rem] text-balance lg:max-w-[11.3em] lg:short:max-w-3xl sm:text-6xl lg:mt-6 lg:text-[58px] xl:text-[68px] xl:mid:text-[60px] lg:short:mt-4 lg:short:text-[48px]" data-split-hero>
             Commercial refrigeration, <strong class="font-semibold">built to keep your operation running.</strong>
           </h1>
           <p class="mt-5 max-w-xl text-base leading-relaxed text-pretty text-white/80 sm:text-lg lg:mt-7 lg:short:mt-4 lg:short:text-base" data-hero-item>
@@ -65,7 +65,8 @@ $d = jjs_data();
     </div>
     <!-- Cinta de cifras (antes "banda de cifras"): se desplaza sola; se pausa con el cursor encima o fuera de pantalla.
          Sin JS o con "reducir movimiento" queda fija. Ver src/scripts/marquee.js. -->
-    <div class="relative border-t border-white/15 bg-ink/75" data-hero-item>
+    <!-- Cinta en el gris metálico de la flotilla (.bg-fleet-metal): números en ink, etiquetas en fleet-dark. -->
+    <div class="bg-fleet-metal relative border-t border-white/40 text-ink" data-hero-item>
       <h2 class="sr-only">JJ's Refrigeration in numbers</h2>
       <div class="overflow-hidden py-4 lg:py-7 lg:mid:py-5 lg:short:py-4 lg:[@media(max-height:760px)]:py-3" data-marquee>
         <ul class="flex flex-wrap items-center gap-y-6" data-marquee-track>
@@ -80,19 +81,19 @@ $d = jjs_data();
           );
           foreach ($stats as $s) : ?>
             <li class="flex shrink-0 items-center gap-5 pr-12 lg:pr-16">
-              <span class="font-display text-3xl font-light tracking-[-0.04em] whitespace-nowrap lg:text-5xl lg:short:text-4xl"><?php echo esc_html($s[0]); ?><?php if ($s[1]) : ?><sup class="ml-0.5 align-super text-base text-sun"><?php echo esc_html($s[1]); ?></sup><?php endif; ?></span>
-              <span class="max-w-[13rem] text-sm leading-snug text-white/70"><?php echo esc_html($s[2]); ?></span>
-              <span class="ml-7 size-1.5 shrink-0 rounded-full bg-sun lg:ml-11" aria-hidden="true"></span>
+              <span class="font-display text-3xl font-light tracking-[-0.04em] whitespace-nowrap lg:text-5xl lg:short:text-4xl"><?php echo esc_html($s[0]); ?><?php if ($s[1]) : ?><sup class="ml-0.5 align-super text-base text-navy"><?php echo esc_html($s[1]); ?></sup><?php endif; ?></span>
+              <span class="max-w-[13rem] text-sm leading-snug text-fleet-dark"><?php echo esc_html($s[2]); ?></span>
+              <span class="ml-7 size-1.5 shrink-0 rounded-full bg-navy lg:ml-11" aria-hidden="true"></span>
             </li>
           <?php endforeach; ?>
         </ul>
       </div>
-      <p class="container-site border-t border-white/10 py-2.5 font-mono text-[10px] leading-snug text-white/50 sm:text-[11px]">¹ Food and grocery establishments within 50 miles of Norwalk. Source: U.S. Census County Business Patterns, 2023.</p>
+      <p class="container-site border-t border-fleet/50 py-2.5 font-mono text-[10px] leading-snug text-fleet-dark sm:text-[11px]">¹ Food and grocery establishments within 50 miles of Norwalk. Source: U.S. Census County Business Patterns, 2023.</p>
     </div>
   </section>
 
   <!-- ============ REVIEWS (regla 828: justo después de las cifras, que ahora van en la cinta del hero) ============ -->
-  <section class="bg-ice py-24 lg:py-28" aria-labelledby="reviews-title">
+  <section class="py-24 lg:py-28" aria-labelledby="reviews-title">
     <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
       <div class="flex flex-col">
         <p class="eyebrow text-steel"><span class="text-navy">/</span> Client reviews</p>
@@ -134,9 +135,14 @@ $d = jjs_data();
   <!-- ============ ENRUTADOR POR TIPO DE CLIENTE: 3 tarjetas que giran (src/scripts/flipCards.js) ============
        Frente: foto + título. Reverso: texto y enlace. Giran con el cursor, con el foco del teclado o con un toque en móvil.
        Va después de Reviews por la regla de 828 (reseñas justo después de las cifras). -->
-  <section class="py-20 lg:py-28" aria-label="How can we help">
+  <section class="bg-fleet-metal py-20 lg:py-28" aria-labelledby="router-title">
     <div class="container-site">
-      <div class="grid gap-6 lg:grid-cols-3" data-anim-stagger data-flip-cards>
+      <!-- TODO [CONFIRMAR]: el BRIEF no trae título para el enrutador; "Who we serve" / "How can we help?" son
+           provisionales (pedido del equipo, 9 dic 2026). Cambiar aquí si el cliente aprueba otro texto. -->
+      <div id="router-title">
+        <?php jjs_section_head('Who we serve', 'How can we', 'help?'); ?>
+      </div>
+      <div class="mt-14 grid gap-6 lg:mt-16 lg:grid-cols-3" data-anim-stagger data-flip-cards>
         <?php
         $routes = array(
           array(
@@ -230,11 +236,16 @@ $d = jjs_data();
         ),
       );
       ?>
-      <div class="card-shadow mt-16 grid border border-line bg-white lg:grid-cols-3" data-anim-stagger>
+      <!-- Tarjetas en gris metálico (.service-card en index.css): al pasar el cursor suben, la foto se acerca y una barra navy
+           se llena bajo la foto. Entrada al hacer scroll: data-anim-cards (animations.js). -->
+      <div class="mt-16 grid gap-6 lg:grid-cols-3 lg:gap-7" data-anim-cards>
         <?php foreach ($services as $i => $s) : ?>
-          <article class="flex flex-col md:flex-row lg:flex-col <?php echo $i > 0 ? 'border-t border-line lg:border-t-0 lg:border-l' : ''; ?>">
-            <?php jjs_image($s['img'], $s['alt'], 'aspect-[3/2] w-full md:aspect-auto md:w-2/5 md:shrink-0 lg:aspect-[3/2] lg:w-full', false, 1200, 800, '(min-width: 1024px) 33vw, (min-width: 768px) 40vw, 100vw'); ?>
-            <div class="flex flex-1 flex-col p-8 lg:p-9">
+          <article class="service-card card-shadow bg-fleet-metal group relative flex flex-col overflow-hidden md:flex-row lg:flex-col">
+            <div data-card-media class="service-card-media relative overflow-hidden md:w-2/5 md:shrink-0 lg:w-full">
+              <?php jjs_image($s['img'], $s['alt'], 'aspect-[3/2] w-full md:aspect-auto md:h-full lg:aspect-[3/2]', false, 1200, 800, '(min-width: 1024px) 33vw, (min-width: 768px) 40vw, 100vw'); ?>
+              <span class="service-card-bar" aria-hidden="true"></span>
+            </div>
+            <div data-card-copy class="service-card-copy flex flex-1 flex-col p-8 lg:p-9">
               <p class="font-mono text-[13px] text-navy"><?php echo esc_html($s['num']); ?> / <?php echo esc_html($s['label']); ?></p>
               <h3 class="mt-3 font-display text-3xl tracking-[-0.02em] text-ink"><?php echo esc_html($s['title']); ?></h3>
               <p class="mt-4 leading-relaxed text-steel"<?php echo $s['text_attr']; ?>><?php echo esc_html($s['text']); ?></p>
@@ -294,7 +305,7 @@ $d = jjs_data();
         ),
       );
       ?>
-      <div class="mt-16" data-tabs data-anim="fade-up">
+      <div class="mt-16" data-tabs data-anim-tab-cards>
         <div role="tablist" aria-label="Equipment" class="flex gap-2 overflow-x-auto">
           <?php $first = true; foreach ($equipment as $key => $e) : ?>
             <button type="button" role="tab" id="tab-<?php echo $key; ?>" aria-controls="panel-<?php echo $key; ?>" aria-selected="<?php echo $first ? 'true' : 'false'; ?>" tabindex="<?php echo $first ? '0' : '-1'; ?>"
@@ -307,9 +318,12 @@ $d = jjs_data();
         <?php $first = true; foreach ($equipment as $key => $e) : ?>
           <!-- Panel horizontal: foto apaisada a todo el ancho (las fotos son horizontales) y contenido en dos columnas debajo. -->
           <div role="tabpanel" id="panel-<?php echo $key; ?>" aria-labelledby="tab-<?php echo $key; ?>" class="border border-white/15" <?php echo $first ? '' : 'hidden'; ?>>
-            <?php jjs_image($e['img'], $e['alt'], 'block aspect-[16/9] w-full md:aspect-[21/9]', false, 1600, 686, '(min-width: 1440px) 1332px, 100vw'); ?>
+            <!-- Entrada al hacer scroll y al cambiar de pestaña: animations.js → tabCards. -->
+            <div class="overflow-hidden" data-card-media>
+              <?php jjs_image($e['img'], $e['alt'], 'block aspect-[16/9] w-full md:aspect-[21/9]', false, 1600, 686, '(min-width: 1440px) 1332px, 100vw'); ?>
+            </div>
             <div class="grid gap-10 p-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:p-12">
-              <div>
+              <div data-card-copy>
                 <p class="font-mono text-xs tracking-[0.14em] text-sun uppercase"><?php echo esc_html($e['eyebrow']); ?></p>
                 <h3 class="mt-4 font-display text-3xl leading-tight font-light tracking-[-0.02em] lg:text-[38px]"><?php echo esc_html($e['title']); ?></h3>
                 <p class="mt-5 text-lg leading-relaxed text-white/75"><?php echo esc_html($e['text']); ?></p>
@@ -318,11 +332,11 @@ $d = jjs_data();
                 <?php if ($e['list']) : ?>
                   <ul class="grid gap-x-6 font-mono text-[13px] sm:grid-cols-2">
                     <?php foreach ($e['list'] as $li) : ?>
-                      <li class="border-t border-white/15 py-3"><span class="mr-2 text-sun" aria-hidden="true">&rarr;</span><?php echo esc_html($li); ?></li>
+                      <li class="border-t border-white/15 py-3" data-card-text><span class="mr-2 text-sun" aria-hidden="true">&rarr;</span><?php echo esc_html($li); ?></li>
                     <?php endforeach; ?>
                   </ul>
                 <?php endif; ?>
-                <a href="<?php echo esc_url($e['href']); ?>" class="btn btn-sun <?php echo $e['list'] ? 'mt-10' : ''; ?>"><?php echo esc_html($e['cta']); ?></a>
+                <a href="<?php echo esc_url($e['href']); ?>" class="btn btn-sun <?php echo $e['list'] ? 'mt-10' : ''; ?>" data-card-text><?php echo esc_html($e['cta']); ?></a>
               </div>
             </div>
           </div>
@@ -347,13 +361,13 @@ $d = jjs_data();
         array($institutions_ok ? 'Schools & institutions · General contractors' : 'General contractors', 'Documentation, coordination and compliance.', $institutions_ok ? 'institutions' : 'general-contractors', 'industry-contractors'),
       );
       ?>
-      <div class="mt-16 grid gap-4 md:grid-cols-3 md:grid-rows-2" data-anim-stagger>
+      <div class="mt-16 grid gap-4 md:grid-cols-3 md:grid-rows-2" data-anim-cards>
         <?php foreach ($industries as $i => $ind) : ?>
-          <a href="<?php echo esc_url(jjs_url('industries') . '#' . $ind[2]); ?>" class="card-shadow group relative flex min-h-64 flex-col justify-end overflow-hidden p-7 text-white <?php echo $i === 0 ? 'md:row-span-2' : ''; ?>">
-            <?php jjs_image($ind[3], '', 'absolute inset-0 size-full transition-transform duration-500 group-hover:scale-105 ' . (isset($ind[4]) ? $ind[4] : ''), false, 1200, 800, $i === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 33vw, 100vw'); // [4]: encuadre de la foto (object-*) ?>
+          <a href="<?php echo esc_url(jjs_url('industries') . '#' . $ind[2]); ?>" class="card-shadow group relative flex min-h-64 flex-col justify-end overflow-hidden p-7 text-white <?php echo $i === 0 ? 'md:row-span-2' : ''; ?>" data-card-media>
+            <?php jjs_image($ind[3], '', 'absolute inset-0 size-full transition-[scale] duration-500 group-hover:scale-105 ' . (isset($ind[4]) ? $ind[4] : ''), false, 1200, 800, $i === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 33vw, 100vw'); // [4]: encuadre de la foto (object-*) ?>
             <span class="absolute inset-0 bg-linear-to-t from-ink-2/95 via-navy/50 to-navy/10" aria-hidden="true"></span>
-            <span class="relative font-display text-2xl tracking-[-0.02em]"><?php echo esc_html($ind[0]); ?></span>
-            <span class="relative mt-1 text-[15px] text-white/75"><?php echo esc_html($ind[1]); ?></span>
+            <span class="relative font-display text-2xl tracking-[-0.02em]" data-card-text><?php echo esc_html($ind[0]); ?></span>
+            <span class="relative mt-1 text-[15px] text-white/75" data-card-text><?php echo esc_html($ind[1]); ?></span>
           </a>
         <?php endforeach; ?>
       </div>

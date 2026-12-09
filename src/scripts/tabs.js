@@ -10,6 +10,8 @@ export function initTabs() {
         t.tabIndex = active ? 0 : -1
         document.getElementById(t.getAttribute("aria-controls")).hidden = !active
       })
+      // Aviso para las animaciones (animations.js → tabCards): el panel nuevo hace su entrada.
+      root.dispatchEvent(new CustomEvent("jjs:tabchange", { detail: { panel: document.getElementById(tab.getAttribute("aria-controls")) } }))
     }
 
     tabs.forEach((tab, i) => {

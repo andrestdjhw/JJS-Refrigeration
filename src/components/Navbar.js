@@ -47,10 +47,10 @@ const MENU = [
 
 function Logo({ light = false }) {
   return (
-    // Escudo de 83 px (móvil) / 104 px (escritorio), dentro del header de 92 / 120 px. Si cambia la altura del header,
+    // Escudo de 64 px (móvil) / 104 px (escritorio), dentro del header de 76 / 120 px. Si cambia la altura del header,
     // actualizar también: header.php, hero del Home, nav de Industries, How we work, Contact y scroll-padding (index.css).
     <a href={u.home} className="flex shrink-0 items-center" aria-label={`${d.name}, home`}>
-      <img src={d.logoUrl} alt="" width="320" height="317" className="h-[83px] w-auto lg:h-[104px]" />
+      <img src={d.logoUrl} alt="" width="320" height="317" className="h-16 w-auto lg:h-[104px]" />
     </a>
   )
 }
@@ -149,7 +149,7 @@ function MobileMenu({ open, onClose }) {
   const [expanded, setExpanded] = useState(null)
   if (!open) return null
   return (
-    <div className="fixed inset-x-0 bottom-0 top-[calc(92px+var(--jjs-admin-bar))] z-40 overflow-y-auto bg-white lg:hidden" id="mobile-menu">
+    <div className="fixed inset-x-0 bottom-0 top-[calc(76px+var(--jjs-admin-bar))] z-40 overflow-y-auto bg-white lg:hidden" id="mobile-menu">
       <nav className="container-site py-4" aria-label="Mobile">
         <ul className="divide-y divide-line border-b border-line">
           {MENU.map(group => (
@@ -236,7 +236,7 @@ export default function Navbar() {
     <>
       <TopBar />
       <header ref={navRef} className="sticky top-(--jjs-admin-bar) z-50 border-b border-line bg-white" onMouseLeave={leave}>
-        <div className="container-site flex h-[92px] items-center justify-between gap-6 lg:h-[120px] lg:gap-4 xl:gap-6">
+        <div className="container-site flex h-[76px] items-center justify-between gap-6 lg:h-[120px] lg:gap-4 xl:gap-6">
           <Logo />
 
           <nav className="hidden lg:block" aria-label="Main">

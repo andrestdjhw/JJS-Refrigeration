@@ -67,35 +67,27 @@ export default function Footer() {
   }, [])
 
   return (
-    <footer className="bg-ink text-white/65" data-loc="footer">
-      <div className="container-site pt-20 pb-10 lg:pt-28">
+    <footer className="bg-ink" data-loc="footer">
+      {/* Primera mitad: lema sobre ink. Segunda mitad: datos y enlaces sobre el gris metálico de la flotilla. */}
+      <div className="container-site pt-20 pb-16 lg:pt-28 lg:pb-24">
         <p ref={taglineRef} className="font-display text-[3.25rem] leading-none font-light tracking-[-0.045em] text-white sm:text-7xl lg:text-[132px]">
           Keeping commercial <span className="text-sun">cold.</span>
         </p>
+      </div>
 
-        <div className="mt-16 grid gap-12 lg:mt-24 lg:grid-cols-[1.4fr_repeat(4,1fr)] lg:gap-10">
-          <div className="text-[15px] leading-7">
+      <div className="bg-fleet-metal text-fleet-dark">
+      <div className="container-site pt-16 pb-10 lg:pt-20">
+        {/* Fila 1: cinco columnas iguales (marca + 4 menús). En móvil: marca arriba y menús en 2 × 2. */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-4 lg:grid-cols-5 lg:gap-10">
+          <div className="col-span-2 sm:col-span-4 lg:col-span-1">
             <a href={u.home} className="inline-flex" aria-label={`${d.name}, home`}>
-              <img src={d.logoUrl} alt="" width="320" height="317" className="logo-on-dark h-29 w-auto lg:h-36" />
+              <img src={d.logoUrl} alt="" width="320" height="317" className="h-29 w-auto lg:h-36" />
             </a>
-            <p className="mt-6">Commercial &amp; industrial refrigeration · Norwalk, CA</p>
-            <a href={d.mapsUrl} target="_blank" rel="noopener" className="mt-2 block hover:text-white">
-              {a.street}<br />{a.city}, {a.region} {a.zip}
-            </a>
-            <p className="mt-2">
-              <a href={d.phoneHref} className="text-white hover:text-sun">{d.phone}</a> · 24/7 emergency service
-            </p>
-            {d.officeHours && <p>Office hours: {d.officeHours}</p>}
-            <a href={`mailto:${d.email}`} className="block hover:text-white">{d.email}</a>
-            {/* TODO [PENDIENTE]: número de licencia C-38 y seguro vigente (BRIEF 1). */}
-            {d.licenseNumber && (
-              <p>CA Contractor License #{d.licenseNumber}{d.insured ? " · Licensed & insured" : ""}</p>
-            )}
             {Object.keys(social).length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-2">
+              <ul className="mt-5 flex flex-wrap gap-2">
                 {Object.entries(social).map(([key, href]) => (
                   <li key={key}>
-                    <a href={href} target="_blank" rel="noopener" className="block border border-white/20 px-2.5 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase hover:border-white hover:text-white">
+                    <a href={href} target="_blank" rel="noopener" className="block border border-ink/20 px-2.5 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase hover:border-ink hover:text-ink">
                       {SOCIAL_LABELS[key] || key}
                     </a>
                   </li>
@@ -106,11 +98,11 @@ export default function Footer() {
 
           {COLUMNS.map(col => (
             <nav key={col.title} aria-label={col.title}>
-              <p className="font-mono text-xs font-semibold tracking-[0.16em] text-white uppercase">{col.title}</p>
+              <p className="font-mono text-xs font-semibold tracking-[0.16em] text-ink uppercase">{col.title}</p>
               <ul className="mt-5 space-y-2 text-[15px]">
                 {col.links.map(link => (
                   <li key={link.label}>
-                    <a href={link.href} className="hover:text-white" {...(link.external ? { target: "_blank", rel: "noopener" } : {})}>{link.label}</a>
+                    <a href={link.href} className="hover:text-ink" {...(link.external ? { target: "_blank", rel: "noopener" } : {})}>{link.label}</a>
                   </li>
                 ))}
               </ul>
@@ -118,20 +110,46 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 border-t border-white/15 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
+        {/* Fila 2: misma retícula de 5 columnas; dirección, teléfono y correo quedan bajo los menús. */}
+        <div className="mt-14 grid gap-8 border-t border-fleet/70 pt-10 text-[15px] leading-relaxed sm:grid-cols-3 sm:gap-10 lg:grid-cols-5">
+          <p className="max-w-[16rem] sm:col-span-3 lg:col-span-1">Commercial &amp; industrial refrigeration · Norwalk, CA</p>
+          <div>
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-ink uppercase">Address</p>
+            <a href={d.mapsUrl} target="_blank" rel="noopener" className="mt-3 block hover:text-ink">
+              {a.street}<br />{a.city}, {a.region} {a.zip}
+            </a>
+          </div>
+          <div>
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-ink uppercase">Phone</p>
+            <a href={d.phoneHref} className="mt-3 block text-lg font-semibold text-ink hover:text-navy">{d.phone}</a>
+            <p>24/7 emergency service</p>
+            {d.officeHours && <p>Office hours: {d.officeHours}</p>}
+          </div>
+          <div>
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-ink uppercase">Email</p>
+            <a href={`mailto:${d.email}`} className="mt-3 block break-all hover:text-ink">{d.email}</a>
+            {/* TODO [PENDIENTE]: número de licencia C-38 y seguro vigente (BRIEF 1). */}
+            {d.licenseNumber && (
+              <p className="mt-2">CA Contractor License #{d.licenseNumber}{d.insured ? " · Licensed & insured" : ""}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-fleet/70 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {d.name}. All rights reserved. ·{" "}
-            <a href={u.privacy} className="hover:text-white">Privacy Policy</a> ·{" "}
-            <a href={u.terms} className="hover:text-white">Terms</a> ·{" "}
-            <a href="#cookie-settings" onClick={openCookieSettings} className="hover:text-white">Cookie Settings</a>
+            <a href={u.privacy} className="hover:text-ink">Privacy Policy</a> ·{" "}
+            <a href={u.terms} className="hover:text-ink">Terms</a> ·{" "}
+            <a href="#cookie-settings" onClick={openCookieSettings} className="hover:text-ink">Cookie Settings</a>
           </p>
           <p>
             Crafted by{" "}
-            <a href="https://828marketingsolutions.com" target="_blank" rel="noopener" className="hover:text-white">
+            <a href="https://828marketingsolutions.com" target="_blank" rel="noopener" className="hover:text-ink">
               828 Marketing Solutions<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>
         </div>
+      </div>
       </div>
     </footer>
   )

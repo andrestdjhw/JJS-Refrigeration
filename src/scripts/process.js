@@ -52,6 +52,7 @@ export function initProcess() {
     }
 
     wrap.classList.add("is-live")
+
     setActive(0)
     steps.forEach((s, i) => {
       ScrollTrigger.create({

@@ -22,7 +22,7 @@ $args = wp_parse_args($args, array(
       <?php echo esc_html($d['phone']); ?> <?php echo jjs_arrow(); ?>
     </a>
   </div>
-  <div class="bg-ice px-5 py-20 sm:px-8 lg:py-24 lg:pr-[max(5rem,calc((100vw-1440px)/2+5rem))] lg:pl-20">
+  <div class="bg-fleet-metal px-5 py-20 sm:px-8 lg:py-24 lg:pr-[max(5rem,calc((100vw-1440px)/2+5rem))] lg:pl-20">
     <p class="eyebrow text-steel"><span class="text-navy">/</span> Service &amp; projects</p>
     <h2 class="mt-4 font-display text-4xl leading-[1.08] font-light tracking-[-0.025em] text-ink lg:text-[44px]"><?php echo esc_html($args['right_title']); ?></h2>
     <p data-anim="fade-up" class="mt-5 text-lg leading-relaxed text-steel"><?php echo esc_html($args['right_text']); ?></p>

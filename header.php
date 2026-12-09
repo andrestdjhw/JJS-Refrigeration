@@ -12,5 +12,5 @@
 
     <!-- Navbar (React). display:contents para que el header sticky se pegue al body. El placeholder reserva la altura hasta que React monta. -->
     <div id="jjs-navbar" class="contents">
-      <div class="h-[92px] border-b border-line md:h-[124px] lg:h-[152px]" aria-hidden="true"></div>
+      <div class="h-[76px] border-b border-line md:h-[108px] lg:h-[152px]" aria-hidden="true"></div>
     </div>
