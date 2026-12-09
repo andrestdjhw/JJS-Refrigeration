@@ -41,7 +41,7 @@ foreach ($steps as $i => $s) {
 
       <!-- Panel fijo (escritorio). Decorativo: el contenido real está en las tarjetas. -->
       <div class="hidden lg:block" aria-hidden="true">
-        <div class="process-panel card-shadow sticky top-[calc(88px+var(--jjs-admin-bar)+2.5rem)] flex aspect-[5/4] flex-col overflow-hidden bg-ink text-white">
+        <div class="process-panel card-shadow sticky top-[calc(120px+var(--jjs-admin-bar)+2.5rem)] flex aspect-[5/4] flex-col overflow-hidden bg-ink text-white">
           <div class="flex items-center justify-between border-b border-white/10 px-7 py-5">
             <span class="flex gap-1.5"><span class="size-2 bg-sun"></span><span class="size-2 bg-white/25"></span><span class="size-2 bg-white/25"></span></span>
             <span class="font-mono text-sm tracking-[0.1em]"><span class="text-sun" data-process-count>01</span> <span class="text-white/50">/ <?php printf('%02d', $n); ?></span></span>

@@ -4,5 +4,5 @@
 		'react-dom',
 		'react-jsx-runtime'
 	),
-	'version' => '8a8eecc4a4c259f6aedb'
+	'version' => 'b289374683c63f61beb6'
 );

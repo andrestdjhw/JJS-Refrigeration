@@ -99,17 +99,29 @@ export default function Chatbot() {
     io.observe(footer)
     return () => io.disconnect()
   }, [])
-  const hidden = atFooter && !open
-
-  // Burbuja a los 8 s, una vez por sesión.
+  // Aparece al pasar el hero (la primera sección con data-loc="hero"; si la página no tiene, se ve desde el inicio).
+  // Cuenta como "pasado" cuando el borde inferior del hero sube por encima del header.
+  const [pastHero, setPastHero] = useState(() => !document.querySelector('[data-loc="hero"]'))
   useEffect(() => {
-    if (sessionStorage.getItem("jjs_chat_bubble")) return
+    const hero = document.querySelector('[data-loc="hero"]')
+    if (!hero || !("IntersectionObserver" in window)) return setPastHero(true)
+    const header = document.querySelector("#jjs-navbar header")
+    const top = header ? header.offsetHeight : 0
+    const io = new IntersectionObserver(([entry]) => setPastHero(!entry.isIntersecting && entry.boundingClientRect.top < 0), { rootMargin: `-${top}px 0px 0px 0px` })
+    io.observe(hero)
+    return () => io.disconnect()
+  }, [])
+  const hidden = (atFooter || !pastHero) && !open
+
+  // Burbuja 8 s después de que el botón aparece, una vez por sesión.
+  useEffect(() => {
+    if (!pastHero || sessionStorage.getItem("jjs_chat_bubble")) return
     const t = setTimeout(() => {
       setBubble(true)
       sessionStorage.setItem("jjs_chat_bubble", "1")
     }, 8000)
     return () => clearTimeout(t)
-  }, [])
+  }, [pastHero])
 
   useEffect(() => {
     if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight

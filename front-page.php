@@ -11,7 +11,7 @@ $d = jjs_data();
 <main id="main">
 
   <!-- ============ HERO (ocupa el alto de la pantalla, menos el header con su borde —73/105/121 px— y, en móvil, la barra fija de 65 px) ============ -->
-  <section class="relative flex min-h-[calc(100svh-138px-var(--jjs-admin-bar))] flex-col bg-ink text-white md:min-h-[calc(100svh-105px-var(--jjs-admin-bar))] lg:min-h-[calc(100svh-121px-var(--jjs-admin-bar))]" aria-labelledby="hero-title" data-loc="hero">
+  <section class="relative flex min-h-[calc(100svh-158px-var(--jjs-admin-bar))] flex-col bg-ink text-white md:min-h-[calc(100svh-125px-var(--jjs-admin-bar))] lg:min-h-[calc(100svh-153px-var(--jjs-admin-bar))]" aria-labelledby="hero-title" data-loc="hero">
     <div class="absolute inset-0 overflow-hidden">
       <?php
       // Video de fondo (assets/videos/hero-home.mp4); sin video, la foto del hero o su marcador.
@@ -22,43 +22,52 @@ $d = jjs_data();
       <div class="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/40" aria-hidden="true"></div>
     </div>
 
-    <div class="relative container-site flex flex-1 items-center py-8 md:py-14 lg:py-16 lg:short:py-8">
-      <div class="grid w-full gap-12 xl:grid-cols-[1fr_300px] xl:items-center">
+    <div class="relative container-site flex flex-1 items-center py-8 md:py-14 lg:py-12 lg:mid:py-6 lg:short:py-5 lg:[@media(max-height:760px)]:py-3">
+      <div class="grid w-full gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,430px)] lg:items-center lg:gap-14 xl:grid-cols-[minmax(0,1fr)_460px] xl:gap-20">
         <div>
           <p class="eyebrow flex items-center gap-3 text-white/70" data-hero-item>
             <span class="size-1.5 rounded-full bg-sun" aria-hidden="true"></span>
             Commercial &amp; industrial refrigeration · Norwalk, CA
           </p>
-          <h1 id="hero-title" class="mt-5 h1 max-w-4xl text-[2.5rem] sm:text-6xl lg:mt-6 lg:text-[76px] lg:short:mt-4 lg:short:text-[56px]" data-split-hero>
+          <h1 id="hero-title" class="mt-5 h1 max-w-3xl text-[2.5rem] text-pretty sm:text-6xl lg:mt-6 lg:text-[58px] xl:text-[68px] xl:mid:text-[60px] lg:short:mt-4 lg:short:text-[48px]" data-split-hero>
             Commercial refrigeration, <strong class="font-semibold">built to keep your operation running.</strong>
           </h1>
-          <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg lg:mt-8 lg:text-xl lg:short:mt-5 lg:short:text-lg" data-hero-item>
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-pretty text-white/80 sm:text-lg lg:mt-7 lg:short:mt-4 lg:short:text-base" data-hero-item>
             Repair, preventive maintenance and installation for walk-in coolers and freezers, reach-ins, ice machines and industrial systems across Los Angeles and Orange County.
           </p>
-          <div class="mt-6 flex flex-wrap gap-3 lg:mt-10 lg:short:mt-7" data-hero-item>
-            <a href="<?php echo esc_url(jjs_url('contact')); ?>" class="btn btn-sun">Request Commercial Service</a>
+          <div class="mt-6 flex flex-wrap gap-3 lg:mt-8 lg:short:mt-6" data-hero-item>
+            <!-- En escritorio el formulario de la derecha reemplaza este botón. -->
+            <a href="<?php echo esc_url(jjs_url('contact')); ?>" class="btn btn-sun lg:hidden">Request Commercial Service</a>
             <a href="<?php echo esc_attr($d['phoneHref']); ?>" class="btn btn-outline-light">Call 24/7 · <?php echo esc_html($d['phone']); ?></a>
+          </div>
+
+          <!-- Datos de referencia (BRIEF 5, Home v2), integrados bajo los botones (escritorio). -->
+          <div class="mt-10 hidden max-w-xl lg:block lg:mid:mt-7 lg:short:mt-6 lg:short:hidden xl:short:block" data-hero-item>
+            <p class="font-mono text-[11px] tracking-[0.14em] text-white/50 uppercase">Walk-in cooler · reference</p>
+            <dl class="mt-3 grid grid-cols-3 border-y border-white/15" aria-label="Walk-in cooler reference temperatures">
+              <div class="py-4 pr-4"><dt class="font-mono text-[11px] tracking-[0.08em] text-white/60 uppercase">Target hold</dt><dd class="mt-1 font-display text-2xl font-light tracking-[-0.02em]">35–38°F</dd></div>
+              <div class="border-l border-white/10 py-4 pr-4 pl-5"><dt class="font-mono text-[11px] tracking-[0.08em] text-white/60 uppercase">Food-safe limit</dt><dd class="mt-1 font-display text-2xl font-light tracking-[-0.02em] text-sun">≤ 41°F</dd></div>
+              <div class="border-l border-white/10 py-4 pl-5"><dt class="font-mono text-[11px] tracking-[0.08em] text-white/60 uppercase">Response</dt><dd class="mt-1 font-display text-2xl font-light tracking-[-0.02em]">24/7</dd></div>
+            </dl>
           </div>
         </div>
 
-        <!-- Tarjeta técnica decorativa con datos de referencia (BRIEF 5, Home v2) -->
-        <aside data-hero-item class="hidden border border-white/15 bg-ink-2/90 p-6 xl:block" aria-label="Walk-in cooler reference temperatures">
-          <p class="font-mono text-[11px] tracking-[0.14em] text-white/60 uppercase">Walk-in cooler · reference</p>
-          <p class="mt-4 font-display text-6xl font-light tracking-[-0.03em]">35–38<span class="ml-1 align-baseline text-xl text-white/60">°F</span></p>
-          <dl class="mt-6 divide-y divide-white/10 border-t border-white/10 font-mono text-[13px]">
-            <div class="flex justify-between py-3"><dt class="text-white/70">Target hold</dt><dd>35–38°F</dd></div>
-            <div class="flex justify-between py-3"><dt class="text-white/70">Food-safe limit</dt><dd class="text-sun">≤ 41°F</dd></div>
-            <div class="flex justify-between py-3"><dt class="text-white/70">Response</dt><dd>24/7</dd></div>
-          </dl>
-        </aside>
+        <!-- Formulario corto (escritorio): aparece con un "pop up" al cargar (animations.js → data-hero-form) y se queda
+             en el lado derecho. El React es ContactForm variant="compact" (#jjs-hero-form). Copy: el de Contact (BRIEF). -->
+        <div class="hidden lg:block" data-anim-ignore>
+          <div class="card-shadow bg-white p-7 text-ink xl:p-8 lg:short:p-5 lg:[@media(max-height:760px)]:p-4" data-hero-form>
+            <h2 class="font-display text-2xl tracking-[-0.02em] text-ink lg:short:text-xl">Request Commercial Service</h2>
+            <p class="mt-2 text-sm leading-relaxed text-steel">Equipment down right now? Call us, 24/7. For everything else, send the form and we'll call you back to schedule.</p>
+            <div id="jjs-hero-form" class="mt-5 min-h-[356px] lg:short:mt-4 lg:[@media(max-height:760px)]:mt-3 lg:short:min-h-[326px] lg:[@media(max-height:760px)]:min-h-[300px]"></div>
+          </div>
+        </div>
       </div>
     </div>
-
     <!-- Cinta de cifras (antes "banda de cifras"): se desplaza sola; se pausa con el cursor encima o fuera de pantalla.
          Sin JS o con "reducir movimiento" queda fija. Ver src/scripts/marquee.js. -->
     <div class="relative border-t border-white/15 bg-ink/75" data-hero-item>
       <h2 class="sr-only">JJ's Refrigeration in numbers</h2>
-      <div class="overflow-hidden py-4 lg:py-7 lg:short:py-4" data-marquee>
+      <div class="overflow-hidden py-4 lg:py-7 lg:mid:py-5 lg:short:py-4 lg:[@media(max-height:760px)]:py-3" data-marquee>
         <ul class="flex flex-wrap items-center gap-y-6" data-marquee-track>
           <?php
           $stats = array(
@@ -85,11 +94,16 @@ $d = jjs_data();
   <!-- ============ REVIEWS (regla 828: justo después de las cifras, que ahora van en la cinta del hero) ============ -->
   <section class="bg-ice py-24 lg:py-28" aria-labelledby="reviews-title">
     <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-      <div>
+      <div class="flex flex-col">
         <p class="eyebrow text-steel"><span class="text-navy">/</span> Client reviews</p>
-        <p class="mt-6 font-display text-[112px] leading-none font-light tracking-[-0.05em] text-ink"><span data-count="<?php echo esc_attr($d['googleRating']); ?>" data-decimals="1"><?php echo esc_html($d['googleRating']); ?></span></p>
-        <p class="mt-3 text-2xl"><?php jjs_stars(); ?><span class="sr-only"><?php echo esc_html($d['googleRating']); ?> out of 5 stars</span></p>
-        <p class="mt-3 text-steel">
+        <!-- Tarjeta de calificación: centrada y del alto de la columna, para equilibrar las reseñas de la derecha. -->
+        <div class="card-shadow mt-8 flex flex-1 flex-col items-center justify-center border border-line bg-white px-8 py-12 text-center">
+        <p class="font-display text-[112px] leading-none font-light tracking-[-0.05em] text-ink"><span data-count="<?php echo esc_attr($d['googleRating']); ?>" data-decimals="1"><?php echo esc_html($d['googleRating']); ?></span></p>
+        <p class="mt-5 flex justify-center gap-1.5 text-sun" aria-hidden="true">
+          <?php for ($i = 0; $i < 5; $i++) : ?><svg viewBox="0 0 24 24" class="size-7" fill="currentColor"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95L12 2.5z"/></svg><?php endfor; ?>
+        </p>
+        <span class="sr-only"><?php echo esc_html($d['googleRating']); ?> out of 5 stars</span>
+        <p class="mt-4 text-steel">
           <?php if ($d['reviewCount']) : ?>
             Based on <?php echo (int) $d['reviewCount']; ?> Google reviews
           <?php else : ?>
@@ -97,6 +111,7 @@ $d = jjs_data();
             Based on Google reviews
           <?php endif; ?>
         </p>
+        </div>
       </div>
       <div>
         <h2 id="reviews-title" class="h3 text-ink">What our customers say</h2>
@@ -121,7 +136,7 @@ $d = jjs_data();
        Va después de Reviews por la regla de 828 (reseñas justo después de las cifras). -->
   <section class="py-20 lg:py-28" aria-label="How can we help">
     <div class="container-site">
-      <div class="grid gap-6 md:grid-cols-3" data-anim-stagger data-flip-cards>
+      <div class="grid gap-6 lg:grid-cols-3" data-anim-stagger data-flip-cards>
         <?php
         $routes = array(
           array(
@@ -148,8 +163,8 @@ $d = jjs_data();
           <article class="flip-card" data-flip<?php echo $navy ? ' data-loc="router"' : ''; ?>>
             <div class="flip-inner" data-flip-inner>
               <!-- Frente -->
-              <div class="flip-face flip-front relative flex min-h-[26rem] flex-col justify-end overflow-hidden p-8 text-white lg:min-h-[30rem] lg:p-9">
-                <?php jjs_image($r['img'], '', 'absolute inset-0 size-full', false, 1200, 1500, '(min-width: 768px) 33vw, 100vw'); ?>
+              <div class="flip-face flip-front relative flex min-h-[26rem] flex-col justify-end overflow-hidden p-8 text-white md:min-h-[21rem] lg:min-h-[30rem] lg:p-9">
+                <?php jjs_image($r['img'], '', 'absolute inset-0 size-full', false, 1200, 1500, '(min-width: 1024px) 33vw, 100vw'); ?>
                 <span class="absolute inset-0 bg-linear-to-t <?php echo $navy ? 'from-navy via-navy/70 to-transparent' : 'from-ink-2 via-navy/60 to-navy/10'; ?>" aria-hidden="true"></span>
                 <p class="relative font-mono text-xs tracking-[0.14em] uppercase <?php echo $navy ? 'text-sun' : 'text-white/70'; ?>"><?php echo esc_html($r['num']); ?></p>
                 <h2 class="relative mt-4 font-display text-3xl tracking-[-0.02em] lg:text-[34px]"><?php echo esc_html($r['title']); ?></h2>
@@ -215,10 +230,10 @@ $d = jjs_data();
         ),
       );
       ?>
-      <div class="card-shadow mt-16 grid border border-line bg-white md:grid-cols-3" data-anim-stagger>
+      <div class="card-shadow mt-16 grid border border-line bg-white lg:grid-cols-3" data-anim-stagger>
         <?php foreach ($services as $i => $s) : ?>
-          <article class="flex flex-col <?php echo $i > 0 ? 'border-t border-line md:border-t-0 md:border-l' : ''; ?>">
-            <?php jjs_image($s['img'], $s['alt'], 'aspect-[3/2] w-full', false, 1200, 800, '(min-width: 768px) 33vw, 100vw'); ?>
+          <article class="flex flex-col md:flex-row lg:flex-col <?php echo $i > 0 ? 'border-t border-line lg:border-t-0 lg:border-l' : ''; ?>">
+            <?php jjs_image($s['img'], $s['alt'], 'aspect-[3/2] w-full md:aspect-auto md:w-2/5 md:shrink-0 lg:aspect-[3/2] lg:w-full', false, 1200, 800, '(min-width: 1024px) 33vw, (min-width: 768px) 40vw, 100vw'); ?>
             <div class="flex flex-1 flex-col p-8 lg:p-9">
               <p class="font-mono text-[13px] text-navy"><?php echo esc_html($s['num']); ?> / <?php echo esc_html($s['label']); ?></p>
               <h3 class="mt-3 font-display text-3xl tracking-[-0.02em] text-ink"><?php echo esc_html($s['title']); ?></h3>
@@ -235,7 +250,7 @@ $d = jjs_data();
   </section>
 
   <!-- ============ EQUIPMENT (pestañas) ============ -->
-  <section class="bg-ink py-24 text-white lg:py-32" aria-labelledby="equipment-title">
+  <section class="flow-gradient bg-ink py-24 text-white lg:py-32" aria-labelledby="equipment-title">
     <div class="container-site">
       <div id="equipment-title">
         <?php jjs_section_head('Equipment', 'The systems we work on', 'every day.', 'Walk-ins, ice machines and reach-ins account for most commercial refrigeration calls. We know them part by part.', true); ?>

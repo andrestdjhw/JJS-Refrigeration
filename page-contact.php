@@ -37,7 +37,7 @@ $d = jjs_data();
         </div>
       </div>
 
-      <aside class="space-y-4 lg:sticky lg:top-[calc(7rem+var(--jjs-admin-bar))] lg:self-start" data-loc="contact" aria-label="Contact details">
+      <aside class="space-y-4 lg:sticky lg:top-[calc(9rem+var(--jjs-admin-bar))] lg:self-start" data-loc="contact" aria-label="Contact details">
         <a href="<?php echo esc_attr($d['phoneHref']); ?>" class="group block bg-navy p-8 text-white">
           <span class="flex items-center gap-2 font-mono text-xs tracking-[0.14em] text-sun uppercase">
             <span class="size-1.5 rounded-full bg-sun" aria-hidden="true"></span> 24/7 emergency line

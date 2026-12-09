@@ -9,6 +9,7 @@
 //   data-anim="fade-up"   → aparece al entrar en pantalla
 //   data-anim-stagger     → sus hijos aparecen en cascada (los hijos con data-anim-skip no se animan)
 //   data-hero-item        → entrada al cargar la página (el H1 no se anima: es el LCP)
+//   data-hero-form        → formulario del hero del Home: entra como pop up al cargar
 //   data-count="12" data-decimals="1" → cuenta de 0 al valor (el HTML ya trae el valor final, por SEO y sin JS)
 //   How we work (línea y pasos del proceso) → src/scripts/process.js
 //   data-anim-map         → anillos (.ring) y ciudades (.city) del mapa de cobertura
@@ -74,6 +75,9 @@ function hero() {
   gsap.utils.toArray("[data-split-hero]").forEach(h1 => splitReveal(h1, { scroll: false, delay: 0.15 }))
   const items = gsap.utils.toArray("[data-hero-item]")
   if (items.length) gsap.from(items, { y: 24, opacity: 0, duration: 0.9, ease: EASE, stagger: 0.08, delay: 0.05 })
+  // Formulario del hero (Home): entra como un "pop up" (sube, crece y aparece) y se queda en su lugar.
+  const form = document.querySelector("[data-hero-form]")
+  if (form) gsap.from(form, { y: 48, scale: 0.92, opacity: 0, duration: 1.1, ease: "expo.out", delay: 0.55, transformOrigin: "50% 100%", clearProps: "transform" })
 }
 
 function headings() {

@@ -65,7 +65,7 @@ $industries[] = array(
   )); ?>
 
   <!-- Índice con anclas -->
-  <nav class="sticky top-[calc(72px+var(--jjs-admin-bar))] z-30 border-b border-line bg-white lg:top-[calc(88px+var(--jjs-admin-bar))]" aria-label="Industries">
+  <nav class="sticky top-[calc(92px+var(--jjs-admin-bar))] z-30 border-b border-line bg-white lg:top-[calc(120px+var(--jjs-admin-bar))]" aria-label="Industries">
     <ul class="container-site flex gap-1 overflow-x-auto py-3" data-anim-stagger>
       <?php foreach ($industries as $i => $ind) : ?>
         <li class="shrink-0">

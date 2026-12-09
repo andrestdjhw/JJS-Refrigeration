@@ -14,11 +14,12 @@ import { initFlipCards } from "./scripts/flipCards"
 import { initMarquee } from "./scripts/marquee"
 import { initProcess } from "./scripts/process"
 import { initOffscreenPause } from "./scripts/perf"
+import { initWelcome } from "./scripts/welcome"
 
 // Monta un componente React en un contenedor del template PHP, si existe.
-function mount(selector, Component) {
+function mount(selector, Component, props = {}) {
   const el = document.querySelector(selector)
-  if (el) ReactDOM.createRoot(el).render(<Component />)
+  if (el) ReactDOM.createRoot(el).render(<Component {...props} />)
 }
 
 mount("#jjs-navbar", Navbar)
@@ -26,6 +27,7 @@ mount("#jjs-footer", Footer)
 mount("#jjs-chatbot", Chatbot)
 mount("#jjs-cookies", CookieConsent)
 mount("#jjs-contact-form", ContactForm)
+mount("#jjs-hero-form", ContactForm, { variant: "compact" }) // Home: formulario corto en el hero (escritorio)
 
 initTabs()
 initProjectFilter()
@@ -34,6 +36,7 @@ initFlipCards()
 initMarquee()
 initProcess()
 initOffscreenPause()
+initWelcome()
 initAttribution()
 initClickTracking()
 initAnimations()

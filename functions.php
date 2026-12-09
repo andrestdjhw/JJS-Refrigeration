@@ -43,7 +43,7 @@ function jjs_script_data() {
     'emailjs'       => $d['emailjs'],
     'recaptchaSiteKey' => $d['recaptchaSiteKey'],
     'isProduction'  => wp_get_environment_type() === 'production',
-    'logoUrl'       => get_theme_file_uri('/assets/images/logo-mark.svg'),
+    'logoUrl'       => jjs_asset_url('/assets/images/logo.webp'),
     'urls'          => $urls,
     'menuImages'    => (object) jjs_menu_images(),
   );
@@ -93,3 +93,11 @@ function jjs_theme_support() {
 }
 
 add_action('after_setup_theme', 'jjs_theme_support');
+
+/** Favicon del logo (assets/images/favicon-*.png). Si se configura un ícono del sitio en WordPress, ese tiene prioridad. */
+add_action('wp_head', function () {
+  if (has_site_icon()) return;
+  printf("<link rel=\"icon\" href=\"%s\" sizes=\"32x32\" type=\"image/png\">\n", esc_url(jjs_asset_url('/assets/images/favicon-32.png')));
+  printf("<link rel=\"icon\" href=\"%s\" sizes=\"192x192\" type=\"image/png\">\n", esc_url(jjs_asset_url('/assets/images/favicon-192.png')));
+  printf("<link rel=\"apple-touch-icon\" href=\"%s\">\n", esc_url(jjs_asset_url('/assets/images/apple-touch-icon.png')));
+}, 2);

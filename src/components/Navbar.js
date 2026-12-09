@@ -47,12 +47,10 @@ const MENU = [
 
 function Logo({ light = false }) {
   return (
-    <a href={u.home} className="flex shrink-0 items-center gap-3" aria-label={`${d.name}, home`}>
-      <img src={d.logoUrl} alt="" width="52" height="46" className="h-11 w-auto" />
-      <span className="leading-none">
-        <span className={`block font-display text-xl font-bold tracking-tight ${light ? "text-white" : "text-ink"}`}>JJ'S</span>
-        <span className={`mt-1 block font-mono text-[10px] tracking-[0.3em] ${light ? "text-white/60" : "text-steel"}`}>REFRIGERATION</span>
-      </span>
+    // Escudo de 83 px (móvil) / 104 px (escritorio), dentro del header de 92 / 120 px. Si cambia la altura del header,
+    // actualizar también: header.php, hero del Home, nav de Industries, How we work, Contact y scroll-padding (index.css).
+    <a href={u.home} className="flex shrink-0 items-center" aria-label={`${d.name}, home`}>
+      <img src={d.logoUrl} alt="" width="320" height="317" className="h-[83px] w-auto lg:h-[104px]" />
     </a>
   )
 }
@@ -151,7 +149,7 @@ function MobileMenu({ open, onClose }) {
   const [expanded, setExpanded] = useState(null)
   if (!open) return null
   return (
-    <div className="fixed inset-x-0 bottom-0 top-[calc(72px+var(--jjs-admin-bar))] z-40 overflow-y-auto bg-white lg:hidden" id="mobile-menu">
+    <div className="fixed inset-x-0 bottom-0 top-[calc(92px+var(--jjs-admin-bar))] z-40 overflow-y-auto bg-white lg:hidden" id="mobile-menu">
       <nav className="container-site py-4" aria-label="Mobile">
         <ul className="divide-y divide-line border-b border-line">
           {MENU.map(group => (
@@ -238,7 +236,7 @@ export default function Navbar() {
     <>
       <TopBar />
       <header ref={navRef} className="sticky top-(--jjs-admin-bar) z-50 border-b border-line bg-white" onMouseLeave={leave}>
-        <div className="container-site flex h-[72px] items-center justify-between gap-6 lg:h-[88px]">
+        <div className="container-site flex h-[92px] items-center justify-between gap-6 lg:h-[120px] lg:gap-4 xl:gap-6">
           <Logo />
 
           <nav className="hidden lg:block" aria-label="Main">
@@ -248,7 +246,7 @@ export default function Navbar() {
                   {group.items ? (
                     <button
                       type="button"
-                      className={`flex items-center gap-1.5 px-4 py-2 text-[15px] font-medium hover:text-navy ${openMenu === group.label ? "text-navy" : "text-ink"}`}
+                      className={`flex items-center gap-1.5 px-3 py-2 text-[15px] lg:px-2 xl:px-4 font-medium hover:text-navy ${openMenu === group.label ? "text-navy" : "text-ink"}`}
                       aria-expanded={openMenu === group.label}
                       onClick={() => setOpenMenu(openMenu === group.label ? null : group.label)}
                     >
@@ -256,7 +254,7 @@ export default function Navbar() {
                       <span aria-hidden="true" className={`text-steel transition-transform ${openMenu === group.label ? "rotate-45" : ""}`}>+</span>
                     </button>
                   ) : (
-                    <a href={group.href} className="block px-4 py-2 text-[15px] font-medium text-ink hover:text-navy">{group.label}</a>
+                    <a href={group.href} className="block px-3 py-2 text-[15px] font-medium text-ink lg:px-2 xl:px-4 hover:text-navy">{group.label}</a>
                   )}
                 </li>
               ))}
@@ -264,12 +262,12 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-6" data-loc="header">
-            <a href={d.phoneHref} className="hidden text-right leading-tight sm:block">
+            <a href={d.phoneHref} className="hidden text-right leading-tight whitespace-nowrap sm:block lg:hidden xl:block">
               <span className="block font-mono text-[10px] tracking-[0.14em] text-steel uppercase">24/7 emergency</span>
               <span className="block text-lg font-semibold text-ink">{d.phone}</span>
               {d.spanish && <span className="block text-xs text-navy">Se habla español</span>}
             </a>
-            <a href={u.contact} className="btn btn-sun hidden md:inline-flex">Request Service</a>
+            <a href={u.contact} className="btn btn-sun hidden whitespace-nowrap md:inline-flex lg:px-4 xl:px-6">Request Service</a>
             <button
               type="button"
               className="flex size-11 items-center justify-center text-ink lg:hidden"

@@ -75,12 +75,8 @@ export default function Footer() {
 
         <div className="mt-16 grid gap-12 lg:mt-24 lg:grid-cols-[1.4fr_repeat(4,1fr)] lg:gap-10">
           <div className="text-[15px] leading-7">
-            <a href={u.home} className="flex items-center gap-3" aria-label={`${d.name}, home`}>
-              <img src={d.logoUrl} alt="" width="52" height="46" className="h-11 w-auto" />
-              <span className="leading-none">
-                <span className="block font-display text-xl font-bold text-white">JJ'S</span>
-                <span className="mt-1 block font-mono text-[10px] tracking-[0.3em] text-white/50">REFRIGERATION</span>
-              </span>
+            <a href={u.home} className="inline-flex" aria-label={`${d.name}, home`}>
+              <img src={d.logoUrl} alt="" width="320" height="317" className="logo-on-dark h-29 w-auto lg:h-36" />
             </a>
             <p className="mt-6">Commercial &amp; industrial refrigeration · Norwalk, CA</p>
             <a href={d.mapsUrl} target="_blank" rel="noopener" className="mt-2 block hover:text-white">

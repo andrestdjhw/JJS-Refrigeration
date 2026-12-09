@@ -92,13 +92,13 @@ function recaptchaToken(key) {
   return new Promise(resolve => window.grecaptcha.ready(() => window.grecaptcha.execute(key, { action: "submit" }).then(resolve, () => resolve(""))))
 }
 
-const inputClass = hasError =>
-  `mt-2 block w-full rounded-xs border bg-white px-4 py-3 text-[17px] text-ink placeholder:text-steel/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20 ${hasError ? "border-sun-dark" : "border-line"}`
+const inputClass = (hasError, compact = false) =>
+  `${compact ? "mt-1.5 py-2.5 text-base short:mt-1 short:py-2 [@media(max-height:760px)]:py-1.5!" : "mt-2 py-3 text-[17px]"} block w-full rounded-xs border bg-white px-4 text-ink placeholder:text-steel/70 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/20 ${hasError ? "border-sun-dark" : "border-line"}`
 
-function Field({ id, label, required, error, children }) {
+function Field({ id, label, required, error, children, compact = false }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-[15px] font-semibold text-ink">
+      <label htmlFor={id} className={`block font-semibold text-ink ${compact ? "text-sm" : "text-[15px]"}`}>
         {label}
         {required && <span className="text-navy"> *</span>}
       </label>
@@ -112,7 +112,7 @@ function Field({ id, label, required, error, children }) {
   )
 }
 
-function Select({ id, value, onChange, options, error, required }) {
+function Select({ id, value, onChange, options, error, required, compact = false }) {
   return (
     <select
       id={id}
@@ -122,7 +122,7 @@ function Select({ id, value, onChange, options, error, required }) {
       required={required}
       aria-invalid={!!error}
       aria-describedby={error ? `${id}-error` : undefined}
-      className={`${inputClass(error)} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%235E7383%22 stroke-width=%222%22><path d=%22M6 9l6 6 6-6%22/></svg>')] bg-[length:20px] bg-[right_14px_center] bg-no-repeat pr-12`}
+      className={`${inputClass(error, compact)} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%235E7383%22 stroke-width=%222%22><path d=%22M6 9l6 6 6-6%22/></svg>')] bg-[length:20px] bg-[right_14px_center] bg-no-repeat pr-12`}
     >
       <option value="">Choose one</option>
       {options.map(o => (
@@ -134,7 +134,11 @@ function Select({ id, value, onChange, options, error, required }) {
   )
 }
 
-export default function ContactForm() {
+// variant="compact": versión corta del hero del Home (src/index.js → #jjs-hero-form). Solo los campos obligatorios;
+// mismo envío, validación y página de gracias. Los demás datos se piden en la llamada.
+export default function ContactForm({ variant = "full" }) {
+  const compact = variant === "compact"
+  const prefix = compact ? "hf" : "cf"
   const [values, setValues] = useState(initialValues)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState("idle") // idle | sending | error
@@ -150,7 +154,7 @@ export default function ContactForm() {
     if (errors[key]) setErrors(err => ({ ...err, [key]: undefined }))
   }
 
-  const ids = useMemo(() => Object.fromEntries(Object.keys(values).map(k => [k, `cf-${k}`])), [])
+  const ids = useMemo(() => Object.fromEntries(Object.keys(values).map(k => [k, `${prefix}-${k}`])), [])
   const aria = key => ({ "aria-invalid": !!errors[key], "aria-describedby": errors[key] ? `${ids[key]}-error` : undefined })
 
   async function onSubmit(e) {
@@ -227,6 +231,56 @@ export default function ContactForm() {
 
   const sending = status === "sending"
 
+  const honeypot = (
+    // Campo trampa para bots: oculto para personas y lectores de pantalla.
+    <div className="absolute -left-[9999px]" aria-hidden="true">
+      <label htmlFor={`${prefix}-website`}>Website</label>
+      <input id={`${prefix}-website`} name="website" type="text" tabIndex="-1" autoComplete="off" value={values.website} onChange={set("website")} />
+    </div>
+  )
+
+  const errorNote = status === "error" && (
+    <p className="border-l-2 border-sun-dark bg-sun/10 px-4 py-3 text-ink" role="alert">
+      {MSG.send}
+    </p>
+  )
+
+  if (compact) {
+    const inp = key => ({ className: inputClass(errors[key], true), ...aria(key) })
+    return (
+      <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-4 short:space-y-3" data-loc="hero_form">
+        <div className="grid gap-4 short:gap-3 sm:grid-cols-2">
+          <Field compact id={ids.name} label="Name" required error={errors.name}>
+            <input id={ids.name} name="name" type="text" autoComplete="name" placeholder="Your name" value={values.name} onChange={set("name")} {...inp("name")} />
+          </Field>
+          <Field compact id={ids.business_name} label="Business name" required error={errors.business_name}>
+            <input id={ids.business_name} name="business_name" type="text" autoComplete="organization" placeholder="Restaurant, store or company" value={values.business_name} onChange={set("business_name")} {...inp("business_name")} />
+          </Field>
+          <Field compact id={ids.phone} label="Phone" required error={errors.phone}>
+            <input id={ids.phone} name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="(562) 000-0000" value={values.phone} onChange={set("phone")} {...inp("phone")} />
+          </Field>
+          <Field compact id={ids.city} label="City or ZIP" required error={errors.city}>
+            <input id={ids.city} name="city" type="text" autoComplete="address-level2" placeholder="Downey or 90241" value={values.city} onChange={set("city")} {...inp("city")} />
+          </Field>
+        </div>
+        <Field compact id={ids.service} label="What do you need?" required error={errors.service}>
+          <Select compact id={ids.service} value={values.service} onChange={set("service")} options={SERVICES} error={errors.service} required />
+        </Field>
+        {honeypot}
+        {errorNote}
+        <div>
+          <button type="submit" disabled={sending} className="btn btn-sun w-full disabled:cursor-wait disabled:opacity-70">
+            {sending ? "Sending…" : "Send Service Request"}
+          </button>
+          <p className="mt-3 text-xs text-steel">
+            We'll only use your information to respond to your request. See our{" "}
+            <a href={u.privacy} className="underline underline-offset-2 hover:text-ink">Privacy Policy</a>.
+          </p>
+        </div>
+      </form>
+    )
+  }
+
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6" data-loc="contact">
       <div className="grid gap-6 sm:grid-cols-2">
@@ -272,11 +326,7 @@ export default function ContactForm() {
         <textarea id={ids.message} name="message" rows="5" placeholder="Example: Walk-in freezer at 25°F and rising, ice on the evaporator." value={values.message} onChange={set("message")} className={inputClass(false)} />
       </Field>
 
-      {/* Campo trampa para bots: oculto para personas y lectores de pantalla. */}
-      <div className="absolute -left-[9999px]" aria-hidden="true">
-        <label htmlFor="cf-website">Website</label>
-        <input id="cf-website" name="website" type="text" tabIndex="-1" autoComplete="off" value={values.website} onChange={set("website")} />
-      </div>
+      {honeypot}
 
       {values.equipment_down === "Yes" && (
         <p className="flex items-center gap-3 border-l-2 border-sun bg-sun/10 px-4 py-3 font-semibold text-ink" role="status">
@@ -286,11 +336,7 @@ export default function ContactForm() {
         </p>
       )}
 
-      {status === "error" && (
-        <p className="border-l-2 border-sun-dark bg-sun/10 px-4 py-3 text-ink" role="alert">
-          {MSG.send}
-        </p>
-      )}
+      {errorNote}
 
       <div>
         <button type="submit" disabled={sending} className="btn btn-sun w-full sm:w-auto disabled:cursor-wait disabled:opacity-70">
