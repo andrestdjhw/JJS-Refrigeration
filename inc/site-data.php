@@ -9,6 +9,10 @@ function jjs_data() {
   static $data = null;
   if ($data !== null) return $data;
 
+  // Ficha de Google que conectó el plugin de Trustindex (Place ID, número de reseñas y calificación). Se actualiza sola.
+  $ti = get_option('trustindex-google-page-details');
+  $ti = is_array($ti) ? $ti : array();
+
   $data = array(
     'name'      => "JJ's Refrigeration",
     'tagline'   => 'Keeping commercial cold.',
@@ -23,18 +27,19 @@ function jjs_data() {
     ),
     'mapsUrl'   => 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode("JJ's Refrigeration, 13710 Studebaker Rd, Suite 105, Norwalk, CA 90650"),
     'founded'   => 2021,
-    'googleRating' => '5.0',
+    'googleRating' => !empty($ti['rating_score']) ? number_format((float) $ti['rating_score'], 1) : '5.0',
 
     // TODO [PENDIENTE]: número de licencia C-38. Obligatorio en California antes de publicar.
     'licenseNumber' => null,
     // TODO [PENDIENTE]: true solo cuando el seguro de responsabilidad y de compensación estén vigentes.
     'insured'       => false,
-    // TODO [CONFIRMAR]: número de reseñas en Google al publicar.
-    'reviewCount'   => null,
-    // TODO [PENDIENTE]: link directo para dejar reseña en el GBP.
-    'reviewUrl'     => null,
-    // TODO [PENDIENTE]: URL del perfil de Google Business Profile.
-    'googleProfileUrl' => null,
+    // Número de reseñas en Google: lo trae Trustindex. Sin plugin conectado no se muestra.
+    'reviewCount'   => !empty($ti['rating_number']) ? (int) $ti['rating_number'] : null,
+    // Link directo para dejar reseña (abre el formulario de reseña de Google). Usa el Place ID de Trustindex;
+    // si el plugin no está conectado, el ID de respaldo es el mismo de la ficha de JJ's.
+    'reviewUrl'     => 'https://search.google.com/local/writereview?placeid=' . rawurlencode(!empty($ti['id']) ? $ti['id'] : 'ChIJl2UNo-21Uq0RDx9wy8CqD-w'),
+    // Perfil de Google Business Profile (enlace para compartir que dio el cliente).
+    'googleProfileUrl' => 'https://share.google/CopfOy2D9ZMdYSh2b',
     // TODO [CONFIRMAR]: horario de oficina (las emergencias son 24/7).
     'officeHours'   => null,
     // TODO [CONFIRMAR]: ¿atiende en español? Si sí, muestra "Se habla español".
@@ -43,8 +48,12 @@ function jjs_data() {
     'epa608'        => false,
     // TODO [CONFIRMAR]: marcas reales con las que trabaja (solo texto, sin logos).
     'brands'        => array(),
-    // TODO [PENDIENTE]: URLs de redes; solo las que existan. Claves: linkedin, instagram, facebook, youtube.
-    'social'        => array(),
+    // Redes: solo las que existan. Claves con ícono: instagram, tiktok (también facebook, linkedin, youtube sin ícono propio).
+    // Se muestran en la barra superior, la barra flotante de la izquierda y el footer (src/components/SocialIcons.js).
+    'social'        => array(
+      'instagram' => 'https://www.instagram.com/jjs_refrigeration/',
+      'tiktok'    => 'https://www.tiktok.com/@jjsrefrigeration',
+    ),
     // TODO [PENDIENTE]: llaves de EmailJS registradas para el dominio final (BRIEF 1 y 11.5). Son públicas: van al navegador.
     // templateId = aviso a Juan; autoReplyTemplateId = respuesta automática al cliente (solo si dejó correo).
     'emailjs' => array(
@@ -57,8 +66,8 @@ function jjs_data() {
     'recaptchaSiteKey' => null,
     // TODO [PENDIENTE]: ID de medición de GA4 (G-XXXXXXX). Solo se carga en producción (BRIEF 8).
     'ga4Id'         => null,
-    // TODO [PENDIENTE]: shortcode del widget de Trustindex, p. ej. '[trustindex no-registration=google]'.
-    'reviewsShortcode' => null,
+    // Widget de Trustindex (plugin "Widgets for Google Reviews") con las reseñas reales de Google. Sin el plugin activo no se muestra.
+    'reviewsShortcode' => shortcode_exists('trustindex') ? '[trustindex no-registration=google]' : null,
     // TODO [PENDIENTE]: fecha de publicación de Privacy Policy y Terms, en inglés (p. ej. 'January 15, 2027'). Revisión legal de 828 antes (BRIEF 11.9).
     'legalUpdated' => null,
 

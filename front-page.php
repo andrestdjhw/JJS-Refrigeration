@@ -1,7 +1,7 @@
 <?php
 /**
  * Home — BRIEF 4.1 + cambios v2 (5) + componentes 828 (5b).
- * Orden: Hero → Router → Cifras → Reviews → Services → Equipment → Industries → How we work
+ * Orden: Hero (con la cinta de cifras) → Reviews → Router → Industries → Services → Equipment → How we work
  *        → Featured project → Credentials → Our story → Coverage → FAQ → CTA final.
  */
 get_header();
@@ -94,41 +94,26 @@ $d = jjs_data();
 
   <!-- ============ REVIEWS (regla 828: justo después de las cifras, que ahora van en la cinta del hero) ============ -->
   <section class="py-24 lg:py-28" aria-labelledby="reviews-title">
-    <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-      <div class="flex flex-col">
-        <p class="eyebrow text-steel"><span class="text-navy">/</span> Client reviews</p>
-        <!-- Tarjeta de calificación: centrada y del alto de la columna, para equilibrar las reseñas de la derecha. -->
-        <div class="card-shadow mt-8 flex flex-1 flex-col items-center justify-center border border-line bg-white px-8 py-12 text-center">
-        <p class="font-display text-[112px] leading-none font-light tracking-[-0.05em] text-ink"><span data-count="<?php echo esc_attr($d['googleRating']); ?>" data-decimals="1"><?php echo esc_html($d['googleRating']); ?></span></p>
-        <p class="mt-5 flex justify-center gap-1.5 text-sun" aria-hidden="true">
-          <?php for ($i = 0; $i < 5; $i++) : ?><svg viewBox="0 0 24 24" class="size-7" fill="currentColor"><path d="M12 2.5l2.94 5.96 6.56.95-4.75 4.63 1.12 6.54L12 17.5l-5.87 3.08 1.12-6.54L2.5 9.41l6.56-.95L12 2.5z"/></svg><?php endfor; ?>
-        </p>
-        <span class="sr-only"><?php echo esc_html($d['googleRating']); ?> out of 5 stars</span>
-        <p class="mt-4 text-steel">
-          <?php if ($d['reviewCount']) : ?>
-            Based on <?php echo (int) $d['reviewCount']; ?> Google reviews
-          <?php else : ?>
-            <!-- TODO [CONFIRMAR]: número de reseñas al publicar (site-data.php reviewCount). -->
-            Based on Google reviews
-          <?php endif; ?>
-        </p>
+    <!-- A todo el ancho: encabezado con el botón de reseña a la derecha y, debajo, el widget de Trustindex
+         (ya trae su propio resumen de calificación, por eso no hay tarjeta 5.0 aparte). -->
+    <div class="container-site">
+      <p class="eyebrow text-steel"><span class="text-navy">/</span> Client reviews</p>
+      <div class="mt-6 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-16">
+        <div>
+          <h2 id="reviews-title" class="h3 text-ink">What our customers say</h2>
+          <p class="mt-4 max-w-2xl text-lg leading-relaxed text-steel">Worked with JJ's? Tell us how it went. Your review helps other business owners and helps us keep improving.</p>
         </div>
-      </div>
-      <div>
-        <h2 id="reviews-title" class="h3 text-ink">What our customers say</h2>
-        <p class="mt-4 max-w-xl text-lg leading-relaxed text-steel">Worked with JJ's? Tell us how it went. Your review helps other business owners and helps us keep improving.</p>
-        <?php if ($d['reviewsShortcode']) : ?>
-          <div class="mt-10"><?php echo do_shortcode($d['reviewsShortcode']); ?></div>
-        <?php else : ?>
-          <!-- TODO [PENDIENTE]: widget de Trustindex con reseñas reales de Google (site-data.php reviewsShortcode). Nunca reseñas inventadas. -->
-          <?php get_template_part('template-parts/reviews-demo'); /* Solo fuera de producción. */ ?>
-        <?php endif; ?>
         <?php if ($d['reviewUrl']) : ?>
-          <a href="<?php echo esc_url($d['reviewUrl']); ?>" target="_blank" rel="noopener" class="btn btn-outline-dark mt-8">Leave a review on Google</a>
-        <?php else : ?>
-          <!-- TODO [PENDIENTE]: link directo de reseña del GBP para el botón "Leave a review on Google". -->
+          <!-- Abre directo el formulario de reseña de Google (site-data.php reviewUrl). -->
+          <a href="<?php echo esc_url($d['reviewUrl']); ?>" target="_blank" rel="noopener" class="btn btn-outline-dark justify-self-start" data-loc="reviews">Leave a review on Google</a>
         <?php endif; ?>
       </div>
+      <?php if ($d['reviewsShortcode']) : ?>
+        <div class="jjs-reviews-widget mt-12 lg:mt-14"><?php echo do_shortcode($d['reviewsShortcode']); ?></div>
+      <?php else : ?>
+        <!-- TODO [PENDIENTE]: widget de Trustindex con reseñas reales de Google (site-data.php reviewsShortcode). Nunca reseñas inventadas. -->
+        <div class="mt-12"><?php get_template_part('template-parts/reviews-demo'); /* Solo fuera de producción. */ ?></div>
+      <?php endif; ?>
     </div>
   </section>
 
@@ -192,6 +177,35 @@ $d = jjs_data();
               </div>
             </div>
           </article>
+        <?php endforeach; ?>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INDUSTRIES (justo después del enrutador "How can we help?") ============ -->
+  <section class="py-24 lg:py-32" aria-labelledby="industries-title">
+    <div class="container-site">
+      <div id="industries-title">
+        <?php jjs_section_head('Industries', 'Built for operations that', "can't afford warm product.", 'Every operation uses cold storage differently. We adapt the service model to yours, from a single restaurant to a multi-site food distributor.'); ?>
+      </div>
+      <?php
+      $institutions_ok = $d['licenseNumber'] && $d['insured']; // TODO [PENDIENTE]: institutions requiere licencia y seguro (BRIEF 4.8).
+      $industries = array(
+        array('Restaurants & cafés', 'Fast response when the line is on the clock.', 'restaurants', 'industry-restaurants'),
+        array('Grocery & markets', 'Uptime and scheduled maintenance.', 'grocery', 'industry-grocery'),
+        array('Food manufacturing & distribution', 'Cold rooms and industrial systems.', 'manufacturers-distributors', 'industry-manufacturing'),
+        array('Hotels', 'Kitchens, banquets and ice on every floor.', 'hotels', 'industry-hotels'),
+        array($institutions_ok ? 'Schools & institutions · General contractors' : 'General contractors', 'Documentation, coordination and compliance.', $institutions_ok ? 'institutions' : 'general-contractors', 'industry-contractors'),
+      );
+      ?>
+      <div class="mt-16 grid gap-4 md:grid-cols-3 md:grid-rows-2" data-anim-cards>
+        <?php foreach ($industries as $i => $ind) : ?>
+          <a href="<?php echo esc_url(jjs_url('industries') . '#' . $ind[2]); ?>" class="card-shadow group relative flex min-h-64 flex-col justify-end overflow-hidden p-7 text-white <?php echo $i === 0 ? 'md:row-span-2' : ''; ?>" data-card-media>
+            <?php jjs_image($ind[3], '', 'absolute inset-0 size-full transition-[scale] duration-500 group-hover:scale-105 ' . (isset($ind[4]) ? $ind[4] : ''), false, 1200, 800, $i === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 33vw, 100vw'); // [4]: encuadre de la foto (object-*) ?>
+            <span class="absolute inset-0 bg-linear-to-t from-ink-2/95 via-navy/50 to-navy/10" aria-hidden="true"></span>
+            <span class="relative font-display text-2xl tracking-[-0.02em]" data-card-text><?php echo esc_html($ind[0]); ?></span>
+            <span class="relative mt-1 text-[15px] text-white/75" data-card-text><?php echo esc_html($ind[1]); ?></span>
+          </a>
         <?php endforeach; ?>
       </div>
     </div>
@@ -306,10 +320,11 @@ $d = jjs_data();
       );
       ?>
       <div class="mt-16" data-tabs data-anim-tab-cards>
-        <div role="tablist" aria-label="Equipment" class="flex gap-2 overflow-x-auto">
+        <!-- Móvil: rejilla de 2×2 (las 4 pestañas visibles y fáciles de tocar). Desde md: tira con subrayado. -->
+        <div role="tablist" aria-label="Equipment" class="mb-4 grid grid-cols-2 gap-2 md:mb-0 md:flex md:overflow-x-auto">
           <?php $first = true; foreach ($equipment as $key => $e) : ?>
             <button type="button" role="tab" id="tab-<?php echo $key; ?>" aria-controls="panel-<?php echo $key; ?>" aria-selected="<?php echo $first ? 'true' : 'false'; ?>" tabindex="<?php echo $first ? '0' : '-1'; ?>"
-              class="shrink-0 border-b-2 border-transparent px-6 py-4 font-display text-lg text-white/60 hover:text-white aria-selected:border-sun aria-selected:text-white">
+              class="flex min-h-14 items-center justify-center border border-white/25 bg-white/5 px-3 py-2.5 text-center font-display text-[15px] leading-tight text-white/80 transition-colors not-aria-selected:hover:text-white aria-selected:border-sun aria-selected:bg-sun aria-selected:text-ink md:min-h-0 md:shrink-0 md:border-0 md:border-b-2 md:border-transparent md:bg-transparent md:px-6 md:py-4 md:text-lg md:text-white/60 md:aria-selected:border-sun md:aria-selected:bg-transparent md:aria-selected:text-white">
               <?php echo esc_html($e['tab']); ?>
             </button>
           <?php $first = false; endforeach; ?>
@@ -322,7 +337,7 @@ $d = jjs_data();
             <div class="overflow-hidden" data-card-media>
               <?php jjs_image($e['img'], $e['alt'], 'block aspect-[16/9] w-full md:aspect-[21/9]', false, 1600, 686, '(min-width: 1440px) 1332px, 100vw'); ?>
             </div>
-            <div class="grid gap-10 p-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:p-12">
+            <div class="grid gap-10 p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:p-12">
               <div data-card-copy>
                 <p class="font-mono text-xs tracking-[0.14em] text-sun uppercase"><?php echo esc_html($e['eyebrow']); ?></p>
                 <h3 class="mt-4 font-display text-3xl leading-tight font-light tracking-[-0.02em] lg:text-[38px]"><?php echo esc_html($e['title']); ?></h3>
@@ -341,35 +356,6 @@ $d = jjs_data();
             </div>
           </div>
         <?php $first = false; endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ INDUSTRIES ============ -->
-  <section class="py-24 lg:py-32" aria-labelledby="industries-title">
-    <div class="container-site">
-      <div id="industries-title">
-        <?php jjs_section_head('Industries', 'Built for operations that', "can't afford warm product.", 'Every operation uses cold storage differently. We adapt the service model to yours, from a single restaurant to a multi-site food distributor.'); ?>
-      </div>
-      <?php
-      $institutions_ok = $d['licenseNumber'] && $d['insured']; // TODO [PENDIENTE]: institutions requiere licencia y seguro (BRIEF 4.8).
-      $industries = array(
-        array('Restaurants & cafés', 'Fast response when the line is on the clock.', 'restaurants', 'industry-restaurants'),
-        array('Grocery & markets', 'Uptime and scheduled maintenance.', 'grocery', 'industry-grocery'),
-        array('Food manufacturing & distribution', 'Cold rooms and industrial systems.', 'manufacturers-distributors', 'industry-manufacturing'),
-        array('Hotels', 'Kitchens, banquets and ice on every floor.', 'hotels', 'industry-hotels'),
-        array($institutions_ok ? 'Schools & institutions · General contractors' : 'General contractors', 'Documentation, coordination and compliance.', $institutions_ok ? 'institutions' : 'general-contractors', 'industry-contractors'),
-      );
-      ?>
-      <div class="mt-16 grid gap-4 md:grid-cols-3 md:grid-rows-2" data-anim-cards>
-        <?php foreach ($industries as $i => $ind) : ?>
-          <a href="<?php echo esc_url(jjs_url('industries') . '#' . $ind[2]); ?>" class="card-shadow group relative flex min-h-64 flex-col justify-end overflow-hidden p-7 text-white <?php echo $i === 0 ? 'md:row-span-2' : ''; ?>" data-card-media>
-            <?php jjs_image($ind[3], '', 'absolute inset-0 size-full transition-[scale] duration-500 group-hover:scale-105 ' . (isset($ind[4]) ? $ind[4] : ''), false, 1200, 800, $i === 0 ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 33vw, 100vw'); // [4]: encuadre de la foto (object-*) ?>
-            <span class="absolute inset-0 bg-linear-to-t from-ink-2/95 via-navy/50 to-navy/10" aria-hidden="true"></span>
-            <span class="relative font-display text-2xl tracking-[-0.02em]" data-card-text><?php echo esc_html($ind[0]); ?></span>
-            <span class="relative mt-1 text-[15px] text-white/75" data-card-text><?php echo esc_html($ind[1]); ?></span>
-          </a>
-        <?php endforeach; ?>
       </div>
     </div>
   </section>

@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react"
+import { SocialList, SocialRail } from "./SocialIcons"
 
 const d = window.jjsData || {}
 const u = d.urls || {}
@@ -65,7 +66,7 @@ function PhoneIcon({ className = "size-4" }) {
 
 function TopBar() {
   return (
-    <div className="hidden bg-ink text-[13px] text-white/70 md:block" data-loc="header">
+    <div className="hidden bg-ink text-[13px] text-white/70 md:block" data-loc="header" data-topbar>
       <div className="container-site flex h-8 items-center justify-between gap-6">
         <a href={d.phoneHref} className="flex items-center gap-2 hover:text-white">
           <span className="size-1.5 rounded-full bg-sun" aria-hidden="true" />
@@ -78,6 +79,7 @@ function TopBar() {
             {d.address.street}, {d.address.city}
           </a>
           <a href={`mailto:${d.email}`} className="hover:text-white">{d.email}</a>
+          <SocialList className="-mr-1.5 gap-0.5 border-l border-white/15 pl-4" linkClass="size-7 text-white/70 hover:text-sun" iconClass="size-[15px]" />
         </div>
       </div>
     </div>
@@ -235,6 +237,7 @@ export default function Navbar() {
   return (
     <>
       <TopBar />
+      <SocialRail />
       <header ref={navRef} className="sticky top-(--jjs-admin-bar) z-50 border-b border-line bg-white" onMouseLeave={leave}>
         <div className="container-site flex h-[76px] items-center justify-between gap-6 lg:h-[120px] lg:gap-4 xl:gap-6">
           <Logo />

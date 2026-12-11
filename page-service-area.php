@@ -6,15 +6,16 @@
 get_header();
 
 // TODO [CONFIRMAR]: Juan valida la lista; quitar ciudades a las que no quiera ir (BRIEF 4.11).
+// Cada zona: nombre, ciudades, claim (o null) y mapa de Google [lat, lng, zoom] centrado en la zona.
 $groups = array(
-  array('Southeast LA County', array('Norwalk', 'Downey', 'Santa Fe Springs', 'Whittier', 'Cerritos', 'Bellflower', 'Pico Rivera', 'La Mirada', 'Lakewood', 'Paramount', 'Bell Gardens')),
-  array('Industrial corridor', array('Vernon', 'Commerce', 'City of Industry', 'South El Monte', 'El Monte', 'Montebello')),
-  array('Los Angeles & South Bay', array('Los Angeles', 'East Los Angeles', 'Long Beach', 'Carson', 'Torrance', 'Compton', 'Gardena')),
-  array('San Gabriel Valley', array('Pasadena', 'Alhambra', 'West Covina', 'Pomona')),
-  array('Orange County', array('Anaheim', 'Fullerton', 'Buena Park', 'La Habra', 'Garden Grove', 'Santa Ana', 'Orange', 'Irvine', 'Huntington Beach')),
+  array('Southeast LA County', array('Norwalk', 'Downey', 'Santa Fe Springs', 'Whittier', 'Cerritos', 'Bellflower', 'Pico Rivera', 'La Mirada', 'Lakewood', 'Paramount', 'Bell Gardens'), null, array(33.925, -118.085, 11)),
+  array('Industrial corridor', array('Vernon', 'Commerce', 'City of Industry', 'South El Monte', 'El Monte', 'Montebello'), null, array(34.025, -118.075, 10)),
+  array('Los Angeles & South Bay', array('Los Angeles', 'East Los Angeles', 'Long Beach', 'Carson', 'Torrance', 'Compton', 'Gardena'), null, array(33.925, -118.255, 10)),
+  array('San Gabriel Valley', array('Pasadena', 'Alhambra', 'West Covina', 'Pomona'), null, array(34.080, -117.960, 10)),
+  array('Orange County', array('Anaheim', 'Fullerton', 'Buena Park', 'La Habra', 'Garden Grove', 'Santa Ana', 'Orange', 'Irvine', 'Huntington Beach'), null, array(33.790, -117.920, 10)),
 );
 // TODO [CONFIRMAR con Juan]: si quiere cubrir el Inland Empire (site-data.php → claims.inland_empire).
-if (jjs_claim('inland_empire')) $groups[] = array('Inland Empire', array('Ontario'), 'inland_empire');
+if (jjs_claim('inland_empire')) $groups[] = array('Inland Empire', array('Ontario'), 'inland_empire', array(34.063, -117.651, 11));
 ?>
 
 <main id="main">
@@ -27,27 +28,32 @@ if (jjs_claim('inland_empire')) $groups[] = array('Inland Empire', array('Ontari
     'alt'      => 'Los Angeles at dusk, with a freeway leading to downtown',
   )); ?>
 
-  <!-- Sección 2 — Mapa: radio de 50 mi alrededor de Norwalk (con los anillos de 75 y 100 mi del Home). -->
-  <section class="relative overflow-hidden bg-ink-2 py-16 lg:py-24" aria-label="Service area map">
+  <!-- Secciones 2 y 3 — Ciudades con un mapa de Google por zona, sobre el video satelital del mapa de cobertura.
+       Por decisión del equipo (9 dic 2026) reemplaza al sonar en esta página; el sonar sigue en el Home. -->
+  <section class="relative overflow-hidden bg-ink-2 py-24 text-white lg:py-32" aria-labelledby="cities-title">
     <?php get_template_part('template-parts/coverage-video'); ?>
-    <div class="relative container-site flex justify-center" aria-hidden="true">
-      <?php get_template_part('template-parts/coverage-map'); ?>
-    </div>
-  </section>
-
-  <!-- Sección 3 — Ciudades -->
-  <section class="py-24 lg:py-32" aria-labelledby="cities-title">
-    <div class="container-site">
-      <p class="eyebrow text-steel"><span class="text-navy">/</span> Cities</p>
-      <h2 id="cities-title" class="mt-4 h2 text-ink">Cities we serve</h2>
-      <div class="mt-14 grid gap-x-12 border-t border-ink md:grid-cols-2 lg:grid-cols-3" data-anim-stagger>
+    <div class="relative container-site">
+      <p class="eyebrow text-white/60"><span class="text-sun">/</span> Cities</p>
+      <h2 id="cities-title" class="mt-4 h2 text-white">Cities we serve</h2>
+      <div class="mt-14 grid gap-x-12 border-t border-white/50 md:grid-cols-2 lg:grid-cols-3" data-anim-stagger>
         <?php foreach ($groups as $i => $g) : ?>
-          <div class="border-b border-line py-8"<?php echo isset($g[2]) ? jjs_claim_attr($g[2]) : ''; ?>>
-            <h3 class="flex items-baseline gap-3 font-display text-xl tracking-[-0.01em] text-ink">
-              <span class="font-mono text-xs text-navy"><?php printf('%02d', $i + 1); ?></span>
+          <?php list($lat, $lng, $zoom) = $g[3]; ?>
+          <div class="border-b border-white/15 py-8"<?php echo $g[2] ? jjs_claim_attr($g[2]) : ''; ?>>
+            <!-- Mapa de Google sin API key (embed clásico). Carga diferida: solo al acercarse a la pantalla. -->
+            <div class="mb-6 aspect-[16/10] overflow-hidden border border-white/15 bg-ink shadow-[0_24px_48px_-20px_rgb(0_0_0/0.6)]">
+              <iframe
+                src="<?php echo esc_url(sprintf('https://maps.google.com/maps?ll=%s,%s&z=%d&t=m&hl=en&output=embed', $lat, $lng, $zoom)); ?>"
+                title="<?php echo esc_attr('Map of ' . $g[0]); ?>"
+                class="size-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen></iframe>
+            </div>
+            <h3 class="flex items-baseline gap-3 font-display text-xl tracking-[-0.01em] text-white">
+              <span class="font-mono text-xs text-sun"><?php printf('%02d', $i + 1); ?></span>
               <?php echo esc_html($g[0]); ?>
             </h3>
-            <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[15px] text-steel">
+            <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-[15px] text-white/70">
               <?php foreach ($g[1] as $city) : ?>
                 <li><?php echo esc_html($city); ?></li>
               <?php endforeach; ?>

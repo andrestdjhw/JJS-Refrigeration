@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react"
+import { SocialList } from "./SocialIcons"
 import { splitReveal } from "../scripts/animations"
 
 const d = window.jjsData || {}
@@ -48,8 +49,6 @@ const COLUMNS = [
   }
 ]
 
-const SOCIAL_LABELS = { google: "Google", linkedin: "LinkedIn", instagram: "Instagram", facebook: "Facebook", youtube: "YouTube" }
-
 function openCookieSettings(e) {
   e.preventDefault()
   // El aviso de cookies (BRIEF 11.7) escucha este evento.
@@ -58,7 +57,6 @@ function openCookieSettings(e) {
 
 export default function Footer() {
   const a = d.address || {}
-  const social = { ...(d.googleProfileUrl ? { google: d.googleProfileUrl } : {}), ...d.social }
   const taglineRef = useRef(null)
 
   useEffect(() => {
@@ -83,17 +81,7 @@ export default function Footer() {
             <a href={u.home} className="inline-flex" aria-label={`${d.name}, home`}>
               <img src={d.logoUrl} alt="" width="320" height="317" className="h-29 w-auto lg:h-36" />
             </a>
-            {Object.keys(social).length > 0 && (
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {Object.entries(social).map(([key, href]) => (
-                  <li key={key}>
-                    <a href={href} target="_blank" rel="noopener" className="block border border-ink/20 px-2.5 py-1.5 font-mono text-[11px] tracking-[0.1em] uppercase hover:border-ink hover:text-ink">
-                      {SOCIAL_LABELS[key] || key}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <SocialList className="mt-5 gap-2" linkClass="size-10 border border-ink/20 text-fleet-dark hover:border-ink hover:text-ink" iconClass="size-[18px]" />
           </div>
 
           {COLUMNS.map(col => (

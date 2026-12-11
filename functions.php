@@ -101,3 +101,26 @@ add_action('wp_head', function () {
   printf("<link rel=\"icon\" href=\"%s\" sizes=\"192x192\" type=\"image/png\">\n", esc_url(jjs_asset_url('/assets/images/favicon-192.png')));
   printf("<link rel=\"apple-touch-icon\" href=\"%s\">\n", esc_url(jjs_asset_url('/assets/images/apple-touch-icon.png')));
 }, 2);
+
+/** Pantalla de acceso (wp-login.php): logo de JJ's en lugar del de WordPress, con enlace al sitio. */
+add_action('login_enqueue_scripts', function () {
+  printf(
+    '<style>#login h1 a,.login h1 a{background-image:url(%s);background-size:contain;background-position:center;width:160px;height:159px;margin-bottom:28px}</style>',
+    esc_url(jjs_asset_url('/assets/images/logo.webp'))
+  );
+});
+add_filter('login_headerurl', fn() => home_url('/'));
+add_filter('login_headertext', fn() => get_bloginfo('name'));
+
+/**
+ * Respaldos de UpdraftPlus (temas): deja fuera de este tema lo que solo sirve para desarrollo.
+ * El sitio funciona con lo que queda: plantillas PHP, inc/, template-parts/, assets/, build/, style.css y screenshot.png.
+ * Para reconstruir build/ hace falta el repositorio (src/, package.json), no el respaldo.
+ */
+add_filter('updraftplus_include_themes_exclude', function ($exclude) {
+  $theme = basename(get_stylesheet_directory());
+  $dev   = array('node_modules', '.git', '.gitignore', '.claude', 'src', 'docs', 'BRIEF.md', 'CLAUDE.md', 'package.json', 'package-lock.json');
+  foreach ($dev as $path) $exclude[] = $theme . '/' . $path;
+  $exclude[] = $theme . '/*.DS_Store';
+  return $exclude;
+});
