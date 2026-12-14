@@ -45,13 +45,13 @@ $d = jjs_data();
 
   <!-- Sección 4 — Prep tables y vitrinas -->
   <?php if (jjs_claim('prep_tables')) : // TODO [CONFIRMAR]: repara prep tables y vitrinas. ?>
-  <section class="py-24 lg:py-28" aria-labelledby="prep-title"<?php echo jjs_claim_attr('prep_tables'); ?>>
+  <section class="bg-ink py-24 text-white lg:py-28" aria-labelledby="prep-title"<?php echo jjs_claim_attr('prep_tables'); ?>>
     <div class="container-site grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-20">
       <div>
-        <p class="eyebrow text-steel"><span class="text-navy">/</span> Prep tables &amp; display cases</p>
-        <h2 id="prep-title" class="mt-4 h2 text-ink">Prep tables and display cases <strong class="font-semibold">too</strong></h2>
+        <p class="eyebrow text-white/60"><span class="text-sun">/</span> Prep tables &amp; display cases</p>
+        <h2 id="prep-title" class="mt-4 h2 text-white">Prep tables and display cases <strong class="font-semibold">too</strong></h2>
       </div>
-      <p data-anim="fade-up" class="text-lg leading-relaxed text-steel">We also repair sandwich and pizza prep tables, under-counter units and refrigerated display cases.</p>
+      <p data-anim="fade-up" class="text-lg leading-relaxed text-white/75">We also repair sandwich and pizza prep tables, under-counter units and refrigerated display cases.</p>
     </div>
   </section>
   <?php endif; ?>
@@ -62,12 +62,7 @@ $d = jjs_data();
   <?php get_template_part('template-parts/faq', null, array(
     'title_light' => 'Reach-in',
     'title_bold'  => 'questions',
-    'items'       => array(
-      array('q' => 'Why is my commercial refrigerator running but not cooling?', 'a' => "Often it's a dirty condenser coil, a failed fan motor, a bad door gasket or low refrigerant. Clean the condenser grill and make sure nothing blocks the airflow; if it still runs warm, call us."),
-      array('q' => 'How long should a commercial reach-in last?', 'a' => 'Most commercial reach-ins last 10 to 15 years with regular maintenance. Clean condenser coils and good door gaskets make the biggest difference.'),
-      array('q' => 'Can you fix a reach-in the same day?', 'a' => "Many reach-in repairs, like fan motors, thermostats, gaskets and relays, can be done in one visit if the part is available. If a part needs to be ordered, we'll tell you how long it will take before we leave."),
-      array('q' => 'Do you repair prep tables and under-counter units?', 'a' => 'Yes. Sandwich and pizza prep tables and under-counter refrigerators use the same systems, and we repair them too.', 'claim' => 'prep_tables'),
-    ),
+    'items'       => jjs_faqs('reach-in'), // inc/faqs.php
   )); ?>
 
   <?php get_template_part('template-parts/related-links', null, array('type' => 'services')); ?>

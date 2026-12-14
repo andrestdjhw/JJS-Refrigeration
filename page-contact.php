@@ -75,6 +75,13 @@ $d = jjs_data();
     </div>
   </section>
 
+  <!-- FAQ (inc/faqs.php) -->
+  <?php get_template_part('template-parts/faq', null, array(
+    'title_light' => 'Before you',
+    'title_bold'  => 'send a request',
+    'items'       => jjs_faqs('contact'),
+  )); ?>
+
 </main>
 
 <?php get_footer();

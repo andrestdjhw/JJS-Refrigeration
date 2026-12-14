@@ -12,7 +12,7 @@ if (!$items) return;
 <!-- Inspirado en How we work, sin copiarlo: título y tarjeta oscura de emergencia fijos a la izquierda (escritorio),
      preguntas en tarjetas numeradas a la derecha. La abierta se marca como el paso activo de How we work (index.css,
      .faq-card). Las preguntas son <details name="faq">: solo una abierta a la vez. -->
-<section class="py-24 lg:py-32" aria-labelledby="faq-title">
+<section class="bg-frost py-24 lg:py-32" aria-labelledby="faq-title">
   <div class="container-site grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
 
     <div>

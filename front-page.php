@@ -183,7 +183,7 @@ $d = jjs_data();
   </section>
 
   <!-- ============ INDUSTRIES (justo después del enrutador "How can we help?") ============ -->
-  <section class="py-24 lg:py-32" aria-labelledby="industries-title">
+  <section class="bg-frost py-24 lg:py-32" aria-labelledby="industries-title">
     <div class="container-site">
       <div id="industries-title">
         <?php jjs_section_head('Industries', 'Built for operations that', "can't afford warm product.", 'Every operation uses cold storage differently. We adapt the service model to yours, from a single restaurant to a multi-site food distributor.'); ?>
@@ -389,7 +389,7 @@ $d = jjs_data();
   </section>
 
   <!-- ============ OUR STORY (BRIEF 11.2) ============ -->
-  <section class="py-24 lg:py-32" aria-labelledby="story-title">
+  <section class="bg-frost py-24 lg:py-32" aria-labelledby="story-title">
     <div class="container-site grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
       <?php jjs_image('juan', "Juan, founder of JJ's Refrigeration", 'aspect-[4/3] w-full object-top lg:order-2'); /* TODO [CONFIRMAR]: apellido de Juan en el alt. */ ?>
       <div>
@@ -442,15 +442,7 @@ $d = jjs_data();
   get_template_part('template-parts/faq', null, array(
     'title_light' => 'Questions',
     'title_bold'  => 'before you call.',
-    'items'       => array(
-      array('q' => 'Do you really answer emergency calls 24/7?', 'a' => "Yes. Our emergency line is answered 24/7. Call, tell us what's down, and we'll give you a real arrival window."),
-      // TODO [CONFIRMAR]: si Juan tiene un tiempo de respuesta típico, agregarlo aquí.
-      array('q' => 'How fast can you get here?', 'a' => "It depends on your location and the time of day. Call us, tell us what's down, and we'll give you a real arrival window. We don't promise times we can't keep."),
-      // TODO [CONFIRMAR]: elegir respuesta de 11.3 (cobra $X / lo descuenta / precio por teléfono). En preview se usa la que no requiere cifra.
-      array('q' => 'Do you charge for a diagnostic visit?', 'a' => "Yes. We'll tell you the service call fee on the phone, before we schedule, so there are no surprises.", 'claim' => 'diagnostic_fee'),
-      array('q' => 'Do you work on residential refrigerators?', 'a' => 'No. We focus on commercial and industrial equipment for businesses.', 'claim' => 'residential_no'),
-      array('q' => 'What areas do you cover?', 'a' => 'Businesses within 50 miles of Norwalk, across LA and Orange County. See our <a href="' . esc_url(jjs_url('service-area')) . '">service area</a>.'),
-    ),
+    'items'       => jjs_faqs('home'), // inc/faqs.php
   ));
   ?>
 

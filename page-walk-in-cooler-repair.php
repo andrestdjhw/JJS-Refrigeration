@@ -55,15 +55,15 @@ $d = jjs_data();
   )); ?>
 
   <!-- Sección 5 — Instalación y reemplazo -->
-  <section class="py-24 lg:py-28" aria-labelledby="new-title">
+  <section class="bg-ink py-24 text-white lg:py-28" aria-labelledby="new-title">
     <div class="container-site grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-20">
       <div>
-        <p class="eyebrow text-steel"><span class="text-navy">/</span> Installation</p>
-        <h2 id="new-title" class="mt-4 h2 text-ink">Need a <strong class="font-semibold">new walk-in?</strong></h2>
+        <p class="eyebrow text-white/60"><span class="text-sun">/</span> Installation</p>
+        <h2 id="new-title" class="mt-4 h2 text-white">Need a <strong class="font-semibold">new walk-in?</strong></h2>
       </div>
       <div>
-        <p data-anim="fade-up" class="text-lg leading-relaxed text-steel">If your walk-in is past repair or too small for your operation, we also size and install new walk-in coolers and freezers.</p>
-        <a href="<?php echo esc_url(jjs_url('installation')); ?>" class="link-arrow group mt-6 text-navy">Installation <?php echo jjs_arrow(); ?></a>
+        <p data-anim="fade-up" class="text-lg leading-relaxed text-white/75">If your walk-in is past repair or too small for your operation, we also size and install new walk-in coolers and freezers.</p>
+        <a href="<?php echo esc_url(jjs_url('installation')); ?>" class="link-arrow group mt-6 text-white hover:text-sun">Installation <?php echo jjs_arrow(); ?></a>
       </div>
     </div>
   </section>
@@ -76,11 +76,7 @@ $d = jjs_data();
   <?php get_template_part('template-parts/faq', null, array(
     'title_light' => 'Walk-in',
     'title_bold'  => 'questions',
-    'items'       => array(
-      array('q' => 'Why is my walk-in cooler not getting cold?', 'a' => 'The most common causes are a dirty condenser coil, a failed evaporator fan, a refrigerant leak, a bad door seal or a defrost problem. A technician needs to check pressures and temperatures to know which one.'),
-      array('q' => 'Why is ice building up in my walk-in freezer?', 'a' => "Usually a defrost system problem, a door that isn't sealing or a drain line that's frozen. All three can be fixed, but they get worse if you wait."),
-      // TODO [CONFIRMAR: marcas]: "Do you repair all walk-in brands?" — falta la respuesta con las marcas reales.
-    ),
+    'items'       => jjs_faqs('walk-in'), // inc/faqs.php
   )); ?>
 
   <?php get_template_part('template-parts/related-links', null, array('type' => 'services')); ?>

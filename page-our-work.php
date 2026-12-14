@@ -50,7 +50,7 @@ $show_filter = count($projects) >= 6;
       <section class="py-16" data-unconfirmed="projects">
         <div class="container-site border border-dashed border-sun-dark bg-sun/10 p-8 text-ink">
           <p class="font-mono text-xs tracking-[0.14em] uppercase">Solo visible fuera de producción</p>
-          <p class="mt-2 text-lg">Aún no hay proyectos. Agrégalos en el admin → <strong>Proyectos (Our Work)</strong>: título, tipo de trabajo, equipo, negocio, ciudad, problema, qué se hizo, resultado y fotos antes/después. El brief pide al menos 3 para lanzar.</p>
+          <p class="mt-2 text-lg">Aún no hay proyectos. Agrégalos en el admin → <strong>Proyectos (Our Work)</strong>: título, tipo de trabajo, equipo, negocio, ciudad, problema, qué se hizo, resultado y fotos antes/después.</p>
         </div>
       </section>
     <?php endif; ?>

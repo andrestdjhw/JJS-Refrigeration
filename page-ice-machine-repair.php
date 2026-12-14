@@ -76,11 +76,7 @@ $d = jjs_data();
   <?php get_template_part('template-parts/faq', null, array(
     'title_light' => 'Ice machine',
     'title_bold'  => 'questions',
-    'items'       => array(
-      array('q' => 'Why is my ice machine not making ice?', 'a' => 'Common causes are a dirty or scaled evaporator, a water supply problem, a failed water valve or pump, a bad sensor or a refrigeration issue. Some are simple fixes; all of them need a proper diagnosis.'),
-      array('q' => 'How often should a commercial ice machine be cleaned?', 'a' => "At least every six months, and more often in high-volume kitchens or with hard water. Check your manufacturer's recommendation."),
-      array('q' => 'Should I repair or replace my ice machine?', 'a' => "If the machine is fairly young and the repair is a part like a pump, valve or sensor, repair almost always makes sense. If it's old and the compressor or evaporator has failed, we'll compare the repair cost against a new unit and give you an honest recommendation."),
-    ),
+    'items'       => jjs_faqs('ice-machine'), // inc/faqs.php
   )); ?>
 
   <?php get_template_part('template-parts/related-links', null, array('type' => 'services')); ?>

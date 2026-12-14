@@ -5,6 +5,7 @@ require_once get_theme_file_path('/inc/helpers.php');
 require_once get_theme_file_path('/inc/seo.php');
 require_once get_theme_file_path('/inc/analytics.php');
 require_once get_theme_file_path('/inc/projects.php');
+require_once get_theme_file_path('/inc/faqs.php');
 
 function jjs_load_assets() {
   $asset_file = get_theme_file_path('/build/index.asset.php');

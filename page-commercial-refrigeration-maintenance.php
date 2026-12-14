@@ -48,7 +48,7 @@ $plan_url = jjs_contact_url(array('service' => 'maintenance'));
 
   <!-- Sección 3 — Qué incluye una visita -->
   <?php if (jjs_claim('visit_checklist')) : // TODO [CONFIRMAR]: lista real de Juan (BRIEF 4.3). ?>
-  <section class="bg-ice py-24 lg:py-32" aria-labelledby="visit-title"<?php echo jjs_claim_attr('visit_checklist'); ?>>
+  <section class="bg-fleet-metal py-24 lg:py-32" aria-labelledby="visit-title"<?php echo jjs_claim_attr('visit_checklist'); ?>>
     <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
       <div>
         <p class="eyebrow text-steel"><span class="text-navy">/</span> Every visit</p>
@@ -69,7 +69,7 @@ $plan_url = jjs_contact_url(array('service' => 'maintenance'));
   <?php endif; ?>
 
   <!-- Sección 4 — Planes (diferenciador: solo 3 de 33 competidores publican programas) -->
-  <section class="py-24 lg:py-32" aria-labelledby="plans-title">
+  <section class="bg-frost py-24 lg:py-32" aria-labelledby="plans-title">
     <div class="container-site">
       <p class="eyebrow text-steel"><span class="text-navy">/</span> Maintenance plans</p>
       <h2 id="plans-title" class="mt-4 h2 max-w-3xl text-ink">Choose a schedule that <strong class="font-semibold">fits your operation</strong></h2>
@@ -105,23 +105,14 @@ $plan_url = jjs_contact_url(array('service' => 'maintenance'));
     </div>
   </section>
 
-  <?php get_template_part('template-parts/related-links', null, array('type' => 'equipment')); ?>
+  <?php get_template_part('template-parts/related-links', null, array('type' => 'equipment', 'bg' => 'light')); ?>
 
   <!-- Sección 6 — FAQ -->
   <?php
-  // TODO [CONFIRMAR con Juan]: tipo de contrato. true en site-data = mes a mes; false = anual (BRIEF 11.3).
-  $contract = $d['claims']['contract_monthly'];
-  $contract_answer = $contract === false
-    ? "Plans are annual, so we can schedule your visits and keep your equipment history in one place. Tell us what you need and we'll walk you through the terms."
-    : "No. Plans run month to month, and you can cancel with 30 days' notice.";
   get_template_part('template-parts/faq', null, array(
     'title_light' => 'Maintenance',
     'title_bold'  => 'questions',
-    'items'       => array(
-      array('q' => 'How often should commercial refrigeration be serviced?', 'a' => "Most kitchens do well with quarterly visits. Grocery stores, high-volume operations and older equipment usually need monthly service. We'll recommend a schedule after we see your equipment."),
-      array('q' => 'Do you service multiple locations?', 'a' => 'Yes. We can schedule all your locations under one plan and send reports for each site.', 'claim' => 'multi_site'),
-      array('q' => 'Do I have to sign a long contract?', 'a' => $contract_answer, 'claim' => $contract === null ? 'contract_monthly' : ''),
-    ),
+    'items'       => jjs_faqs('maintenance'), // inc/faqs.php
   ));
   ?>
 

@@ -89,15 +89,15 @@ $d = jjs_data();
   )); ?>
 
   <!-- Sección 5 — Reparar o reemplazar -->
-  <section class="py-24 lg:py-32" aria-labelledby="replace-title">
+  <section class="bg-ink py-24 text-white lg:py-32" aria-labelledby="replace-title">
     <div class="container-site grid gap-10 lg:grid-cols-2 lg:gap-20">
       <div>
-        <p class="eyebrow text-steel"><span class="text-navy">/</span> Repair or replace</p>
-        <h2 id="replace-title" class="mt-4 h2 text-ink">Repair or replace? <strong class="font-semibold">We'll tell you straight.</strong></h2>
+        <p class="eyebrow text-white/60"><span class="text-sun">/</span> Repair or replace</p>
+        <h2 id="replace-title" class="mt-4 h2 text-white">Repair or replace? <strong class="font-semibold">We'll tell you straight.</strong></h2>
       </div>
       <div>
-        <p data-anim="fade-up" class="text-lg leading-relaxed text-steel">Not every old unit needs to be replaced, and not every repair is worth it. We look at the age of the equipment, the cost of the repair, energy use and how often it's failing, then give you an honest recommendation. If a repair makes sense, we fix it. If it doesn't, we'll explain why and quote the replacement.</p>
-        <a href="<?php echo esc_url(jjs_url('installation')); ?>" class="link-arrow group mt-8 text-navy">Thinking about replacing? See Installation <?php echo jjs_arrow(); ?></a>
+        <p data-anim="fade-up" class="text-lg leading-relaxed text-white/75">Not every old unit needs to be replaced, and not every repair is worth it. We look at the age of the equipment, the cost of the repair, energy use and how often it's failing, then give you an honest recommendation. If a repair makes sense, we fix it. If it doesn't, we'll explain why and quote the replacement.</p>
+        <a href="<?php echo esc_url(jjs_url('installation')); ?>" class="link-arrow group mt-8 text-white hover:text-sun">Thinking about replacing? See Installation <?php echo jjs_arrow(); ?></a>
       </div>
     </div>
   </section>
@@ -110,16 +110,7 @@ $d = jjs_data();
   <?php get_template_part('template-parts/faq', null, array(
     'title_light' => 'Repair',
     'title_bold'  => 'questions',
-    'items'       => array(
-      array('q' => 'Do you really answer at night and on weekends?', 'a' => "Yes. Our emergency line is answered 24/7. Call, tell us what's down, and we'll give you a real arrival window."),
-      // TODO [CONFIRMAR]: si Juan tiene un tiempo de respuesta típico, agregarlo.
-      array('q' => 'How fast can you get here?', 'a' => "It depends on your location and the time of day. Call us, tell us what's down, and we'll give you a real arrival window. We don't promise times we can't keep."),
-      // TODO [CONFIRMAR]: elegir respuesta de 11.3 (cobra $X / lo descuenta / precio por teléfono).
-      array('q' => 'Do you charge for a diagnostic visit?', 'a' => "Yes. We'll tell you the service call fee on the phone, before we schedule, so there are no surprises.", 'claim' => 'diagnostic_fee'),
-      array('q' => 'Do you work on residential refrigerators?', 'a' => 'No. We focus on commercial and industrial equipment for businesses.', 'claim' => 'residential_no'),
-      // TODO [CONFIRMAR]: "Do you offer a warranty on repairs?" — "Yes. Our labor is covered for [plazo], and parts carry the manufacturer's warranty." Falta el plazo.
-      array('q' => 'What areas do you cover?', 'a' => 'Businesses within 50 miles of Norwalk, across LA and Orange County. See our <a href="' . esc_url(jjs_url('service-area')) . '">service area</a>.'),
-    ),
+    'items'       => jjs_faqs('repair'), // inc/faqs.php
   )); ?>
 
   <!-- Sección 8 — CTA final -->

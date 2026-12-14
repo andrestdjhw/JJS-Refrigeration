@@ -306,18 +306,34 @@ html { scroll-padding-top: calc(76px + var(--jjs-admin-bar)); }
   color: var(--color-ink);
 }
 
-/* Secciones de fondo blanco (sin clase bg-*): difuminado azul muy ligero en dos esquinas para que no se vean planas.
-   Las secciones pares lo llevan en las esquinas opuestas, así no se repite igual al bajar. */
+/* Secciones de fondo blanco (sin clase bg-*): difuminado azul en los bordes laterales y en dos esquinas;
+   el centro queda blanco para que el texto se lea igual. Las secciones pares llevan las esquinas opuestas. */
 main section:not([class*="bg-"]):not(section section) {
   background-color: var(--color-white);
   background-image:
-    radial-gradient(55% 60% at 100% 0%, rgb(30 63 122 / 0.07), transparent 70%),
-    radial-gradient(45% 55% at 0% 100%, rgb(94 140 190 / 0.08), transparent 70%);
+    radial-gradient(32% 80% at 0% 50%, rgb(30 63 122 / 0.19), transparent 72%),
+    radial-gradient(32% 80% at 100% 50%, rgb(30 63 122 / 0.19), transparent 72%),
+    radial-gradient(55% 55% at 100% 0%, rgb(43 90 168 / 0.25), transparent 70%),
+    radial-gradient(50% 55% at 0% 100%, rgb(94 140 190 / 0.29), transparent 70%);
 }
 main section:not([class*="bg-"]):not(section section):nth-of-type(even) {
   background-image:
-    radial-gradient(55% 60% at 0% 0%, rgb(30 63 122 / 0.07), transparent 70%),
-    radial-gradient(45% 55% at 100% 100%, rgb(94 140 190 / 0.08), transparent 70%);
+    radial-gradient(32% 80% at 0% 50%, rgb(30 63 122 / 0.19), transparent 72%),
+    radial-gradient(32% 80% at 100% 50%, rgb(30 63 122 / 0.19), transparent 72%),
+    radial-gradient(55% 55% at 0% 0%, rgb(43 90 168 / 0.25), transparent 70%),
+    radial-gradient(50% 55% at 100% 100%, rgb(94 140 190 / 0.29), transparent 70%);
+}
+
+/* Superficie azul clara (alternativa al blanco): degradado suave de la paleta navy. El gris de texto se oscurece
+   un poco para mantener el contraste AA. */
+.bg-frost {
+  background-color: #E6EDF6;
+  background-image:
+    radial-gradient(60% 70% at 15% 0%, rgb(255 255 255 / 0.7), transparent 70%),
+    linear-gradient(160deg, #EEF3F9 0%, #E4ECF5 50%, #D7E2EF 100%);
+}
+.bg-frost .text-steel {
+  color: #4A5D6C;
 }
 
 /* Sombra de tarjetas: suave, con tinte azul. En enlaces sube un poco al pasar el cursor. */

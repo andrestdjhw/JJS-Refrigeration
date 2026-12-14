@@ -78,7 +78,7 @@ $industries[] = array(
   </nav>
 
   <?php foreach ($industries as $i => $ind) : $even = $i % 2 === 1; ?>
-    <section id="<?php echo esc_attr($ind['id']); ?>" class="py-20 lg:py-28 <?php echo $even ? 'bg-ice' : ''; ?>" aria-labelledby="<?php echo esc_attr($ind['id']); ?>-title">
+    <section id="<?php echo esc_attr($ind['id']); ?>" class="py-20 lg:py-28 <?php echo $even ? 'bg-fleet-metal' : 'bg-frost'; ?>" aria-labelledby="<?php echo esc_attr($ind['id']); ?>-title">
       <div class="container-site grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div class="<?php echo $even ? 'lg:order-2' : ''; ?>" data-anim="fade-up">
           <?php jjs_image($ind['img'], $ind['alt'], 'aspect-[4/3] w-full'); ?>
@@ -102,6 +102,14 @@ $industries[] = array(
   <?php endforeach; ?>
 
   <?php get_template_part('template-parts/related-links', null, array('type' => 'services')); ?>
+
+  <!-- FAQ (inc/faqs.php) -->
+  <?php get_template_part('template-parts/faq', null, array(
+    'title_light' => 'Industry',
+    'title_bold'  => 'questions',
+    'items'       => jjs_faqs('industries'),
+  )); ?>
+
 
   <?php get_template_part('template-parts/cta-final'); ?>
 

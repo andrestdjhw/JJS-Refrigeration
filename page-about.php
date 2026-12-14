@@ -79,6 +79,13 @@ $d = jjs_data();
   <!-- Sección 4 — Credenciales -->
   <?php get_template_part('template-parts/credentials'); ?>
 
+  <!-- FAQ (inc/faqs.php) -->
+  <?php get_template_part('template-parts/faq', null, array(
+    'title_light' => 'About',
+    'title_bold'  => 'JJ\'s',
+    'items'       => jjs_faqs('about'),
+  )); ?>
+
   <!-- Sección 5 — CTA final -->
   <?php get_template_part('template-parts/cta-final'); ?>
 

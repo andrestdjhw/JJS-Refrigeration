@@ -2,7 +2,9 @@
 /**
  * Enlaces internos (BRIEF 6.1): cada página de equipo enlaza a los 3 servicios y cada servicio a los 3 equipos.
  * $args: type => 'services' | 'equipment'. Textos literales de la sección 4.1.
+ *        bg => 'dark' (por defecto) | 'light' (gris metálico, cuando la sección anterior ya es oscura).
  */
+$dark = (isset($args['bg']) ? $args['bg'] : 'dark') === 'dark';
 if ($args['type'] === 'services') {
   $eyebrow = 'Services';
   $title   = 'Three ways we keep your refrigeration working';
@@ -22,11 +24,11 @@ if ($args['type'] === 'services') {
 }
 $current = untrailingslashit(get_permalink());
 ?>
-<section class="py-24 lg:py-28" aria-labelledby="related-<?php echo esc_attr($args['type']); ?>">
+<section class="<?php echo $dark ? 'bg-ink text-white' : 'bg-fleet-metal'; ?> py-24 lg:py-28" aria-labelledby="related-<?php echo esc_attr($args['type']); ?>">
   <div class="container-site">
-    <p class="eyebrow text-steel"><span class="text-navy">/</span> <?php echo esc_html($eyebrow); ?></p>
-    <h2 id="related-<?php echo esc_attr($args['type']); ?>" class="mt-4 h2 max-w-3xl text-ink"><?php echo esc_html($title); ?></h2>
-    <div class="card-shadow mt-12 grid border border-line bg-white md:grid-cols-3" data-anim-stagger>
+    <p class="eyebrow <?php echo $dark ? 'text-white/60' : 'text-steel'; ?>"><span class="<?php echo $dark ? 'text-sun' : 'text-navy'; ?>">/</span> <?php echo esc_html($eyebrow); ?></p>
+    <h2 id="related-<?php echo esc_attr($args['type']); ?>" class="mt-4 h2 max-w-3xl <?php echo $dark ? 'text-white' : 'text-ink'; ?>"><?php echo esc_html($title); ?></h2>
+    <div class="card-shadow mt-12 grid border <?php echo $dark ? 'border-white/15' : 'border-line'; ?> bg-white md:grid-cols-3" data-anim-stagger>
       <?php foreach ($cards as $i => $c) :
         $is_current = untrailingslashit($c[2]) === $current; ?>
         <a href="<?php echo esc_url($c[2]); ?>" class="group flex flex-col p-8 hover:bg-ice <?php echo $i > 0 ? 'border-t border-line md:border-t-0 md:border-l' : ''; ?>" <?php echo $is_current ? 'aria-current="page"' : ''; ?>>

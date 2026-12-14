@@ -85,11 +85,7 @@ $quote_url = jjs_contact_url(array('service' => 'installation'));
   <?php get_template_part('template-parts/faq', null, array(
     'title_light' => 'Installation',
     'title_bold'  => 'questions',
-    'items'       => array(
-      array('q' => 'How long does a walk-in installation take?', 'a' => "It depends on the size, the site and whether it's a new build or a replacement. Most standard walk-ins are installed in a few days once the box and equipment are on site. Your written quote includes the timeline."),
-      array('q' => 'Can you work with my general contractor?', 'a' => "Yes. We work as the refrigeration subcontractor on build-outs and remodels and coordinate with your contractor's schedule."),
-      array('q' => 'Do you handle permits?', 'a' => 'Yes. We pull the mechanical permits required for the refrigeration scope in your city.', 'claim' => 'permits'),
-    ),
+    'items'       => jjs_faqs('installation'), // inc/faqs.php
   )); ?>
 
   <?php get_template_part('template-parts/related-links', null, array('type' => 'equipment')); ?>

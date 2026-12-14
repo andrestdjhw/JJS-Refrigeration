@@ -65,7 +65,7 @@ if (jjs_claim('inland_empire')) $groups[] = array('Inland Empire', array('Ontari
   </section>
 
   <!-- Sección 4 — Fuera del radio -->
-  <section class="bg-ice py-20 lg:py-28" aria-labelledby="outside-title">
+  <section class="bg-fleet-metal py-20 lg:py-28" aria-labelledby="outside-title">
     <div class="container-site grid gap-8 lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-20">
       <h2 id="outside-title" class="h2 text-ink">Outside our area?</h2>
       <div>
@@ -74,6 +74,13 @@ if (jjs_claim('inland_empire')) $groups[] = array('Inland Empire', array('Ontari
       </div>
     </div>
   </section>
+
+  <!-- FAQ (inc/faqs.php) -->
+  <?php get_template_part('template-parts/faq', null, array(
+    'title_light' => 'Service area',
+    'title_bold'  => 'questions',
+    'items'       => jjs_faqs('service-area'),
+  )); ?>
 
 </main>
 

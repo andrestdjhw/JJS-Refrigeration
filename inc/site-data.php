@@ -86,6 +86,7 @@ function jjs_data() {
       'remote_systems'  => null, // instala sistemas remotos
       'permits'         => null, // tramita permisos mecánicos
       'inland_empire'   => null, // cubre el Inland Empire (Ontario) — BRIEF 4.11
+      'travel_fee'      => null, // FAQ "Do you charge extra to travel?" — sin cargo dentro de 50 mi (BRIEF 11.3)
     ),
   );
 

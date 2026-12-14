@@ -13,7 +13,7 @@ $items[] = array($d['googleRating'] . ' on Google', $d['reviewCount'] ? (int) $d
 $items[] = array('12+ years of experience', '24/7 emergency service', '');
 // TODO [PENDIENTE/CONFIRMAR]: licencia C-38 con número, seguro vigente, EPA 608, número de reseñas y link al perfil de Google.
 ?>
-<section class="py-20 lg:py-24" aria-labelledby="credentials-title">
+<section class="bg-fleet-metal py-20 lg:py-24" aria-labelledby="credentials-title">
   <div class="container-site">
     <div class="card-shadow border border-ink bg-white p-8 lg:p-12">
       <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
